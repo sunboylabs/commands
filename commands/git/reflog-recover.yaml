@@ -1,0 +1,38 @@
+name: reflog-recover
+version: 1.0.0
+description: Help recover lost commits or branches using git reflog
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Guide through using git reflog to recover lost commits or branches.
+
+  {{if .stdin}}
+  Reflog output:
+  {{.stdin}}
+  {{end}}
+
+  {{if .lost}}
+  What was lost: {{.lost}}
+  {{end}}
+
+  Explain:
+  1. What reflog is and how it works
+  2. How to read reflog output
+  3. Finding the lost commit/branch
+  4. Recovery commands (checkout, reset, branch)
+  5. Time-based reflog searching
+  6. Reflog expiration and limitations
+
+  Provide step-by-step recovery instructions with exact commands.
+
+args:
+  - name: lost
+    description: What you lost (commit, branch, changes)
+    required: false
+
+examples:
+  - "git reflog | scmd reflog-recover"
+  - "scmd reflog-recover 'deleted branch feature-x'"
+  - "scmd reflog-recover 'reset --hard mistake'"

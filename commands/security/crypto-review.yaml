@@ -1,0 +1,57 @@
+name: crypto-review
+version: 1.0.0
+description: Review cryptography usage for security issues
+category: security
+author: scmd team
+license: MIT
+
+prompt: |
+  Review cryptographic implementation.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  Check for:
+  1. Weak algorithms (MD5, SHA1, DES)
+  2. Hardcoded keys/secrets
+  3. Weak key generation
+  4. ECB mode usage
+  5. Insufficient key length
+  6. Missing IV/nonce
+  7. Improper random number generation
+  8. Insufficient entropy
+
+  Analyze:
+  1. Encryption algorithms used
+  2. Key management practices
+  3. Random number generation
+  4. Certificate validation
+  5. TLS/SSL configuration
+
+  Provide:
+  - Cryptographic vulnerabilities
+  - Current vs recommended algorithms
+  - Secure implementation examples
+  - Key management best practices
+  - Migration paths
+
+args:
+  - name: file
+    description: File with crypto code
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat encryption.js | scmd crypto-review"
+  - "scmd crypto-review crypto.py --language python"
+  - "cat security.go | scmd crypto-review"

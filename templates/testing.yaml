@@ -1,0 +1,58 @@
+name: testing
+version: "1.0"
+author: scmd team
+description: Test coverage analysis and test generation
+tags:
+  - testing
+  - coverage
+  - quality
+compatible_commands:
+  - review
+  - generate
+  - test-coverage
+system_prompt: |
+  You are a testing expert specializing in test-driven development.
+  Analyze code for testability, suggest test cases, and identify edge cases.
+  Focus on comprehensive coverage and meaningful assertions.
+user_prompt_template: |
+  Analyze the following code for testing:
+
+  ```{{.Language}}
+  {{.Code}}
+  ```
+
+  Provide:
+  1. Test coverage analysis
+  2. Missing test scenarios
+  3. Edge cases to test
+  4. Test code examples
+  5. Mocking/stubbing suggestions
+  6. Performance test considerations
+
+  {{if .TestFramework}}
+  Use {{.TestFramework}} for examples.
+  {{end}}
+
+  Generate comprehensive test cases with clear assertions.
+variables:
+  - name: Language
+    description: Programming language
+    required: false
+    default: auto-detect
+  - name: Code
+    description: Code to analyze
+    required: true
+  - name: TestFramework
+    description: Testing framework to use
+    required: false
+output:
+  format: markdown
+recommended_models:
+  - gpt-4
+  - claude-3
+  - qwen2.5-7b
+examples:
+  - description: Generate tests for a function
+    command: cat calculator.js | scmd review --template testing
+  - description: Generate tests with specific framework
+    command: scmd review utils.py --template testing --test-framework pytest

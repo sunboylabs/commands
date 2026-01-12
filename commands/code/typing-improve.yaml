@@ -1,0 +1,52 @@
+name: typing-improve
+version: 1.0.0
+description: Add or improve type hints and annotations for better type safety
+category: code
+author: scmd team
+license: MIT
+
+prompt: |
+  Add or improve type hints/annotations in the code.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  Provide:
+  1. Analysis of current typing coverage
+  2. Missing type annotations
+  3. Incorrect or too-loose types
+  4. Generic vs specific types
+  5. Complex type definitions (unions, intersections, generics)
+
+  Generate:
+  1. Fully typed version of the code
+  2. Type definitions/interfaces
+  3. Benefits of each type addition
+  4. How to gradually adopt typing
+
+  Language-specific:
+  - TypeScript: interfaces, types, generics
+  - Python: type hints, Protocol, TypedDict
+  - Go: proper use of interfaces
+  - Java/C#: generics, nullable types
+
+args:
+  - name: file
+    description: File to add type hints
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat untyped.js | scmd typing-improve --language typescript"
+  - "scmd typing-improve dynamic.py --language python"
+  - "cat loose.ts | scmd typing-improve"

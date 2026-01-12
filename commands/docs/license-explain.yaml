@@ -1,0 +1,46 @@
+name: license-explain
+version: 1.0.0
+description: Explain software licenses in plain language
+category: docs
+author: scmd team
+license: MIT
+
+prompt: |
+  Explain the following software license in plain language.
+
+  {{if .stdin}}
+  License text:
+  {{.stdin}}
+  {{end}}
+
+  {{if .license_name}}
+  License: {{.license_name}}
+  {{end}}
+
+  Provide:
+  1. License summary in plain English
+  2. What you CAN do:
+     - Commercial use
+     - Modification
+     - Distribution
+     - Private use
+  3. What you CANNOT do
+  4. What you MUST do:
+     - Include license/copyright
+     - State changes
+     - Disclose source
+  5. Warranty and liability
+  6. Compatibility with other licenses
+  7. Use cases and when to choose this license
+
+  Compare with similar licenses if relevant.
+
+args:
+  - name: license_name
+    description: License name (MIT, GPL, Apache, BSD, etc.)
+    required: false
+
+examples:
+  - "cat LICENSE | scmd license-explain"
+  - "scmd license-explain MIT"
+  - "scmd license-explain 'GPL-3.0'"

@@ -1,0 +1,60 @@
+name: api-security
+version: 1.0.0
+description: Review API security implementation
+category: security
+author: scmd team
+license: MIT
+
+prompt: |
+  Review API security.
+
+  {{if .stdin}}
+  API code or specification:
+  {{.stdin}}
+  {{end}}
+
+  {{if .api_type}}
+  API type: {{.api_type}}
+  {{end}}
+
+  Check for:
+  1. Authentication and authorization
+  2. Input validation
+  3. Rate limiting
+  4. CORS configuration
+  5. API versioning
+  6. Error handling (info disclosure)
+  7. HTTPS enforcement
+  8. Security headers
+  9. Mass assignment
+  10. BOLA/IDOR vulnerabilities
+
+  Analyze:
+  1. OWASP API Security Top 10
+  2. Authentication mechanisms
+  3. Access control
+  4. Data exposure
+  5. Injection vulnerabilities
+  6. Logging and monitoring
+
+  Provide:
+  - Security issues found
+  - Severity and exploitability
+  - Secure implementation examples
+  - Testing recommendations
+  - Security headers to add
+
+args:
+  - name: api_type
+    description: API type (REST, GraphQL, gRPC)
+    required: false
+
+flags:
+  - name: api_type
+    description: Type of API
+    required: false
+
+examples:
+  - "cat api-routes.js | scmd api-security"
+  - "scmd api-security openapi.yaml --api_type REST"
+  - "cat schema.graphql | scmd api-security --api_type GraphQL"

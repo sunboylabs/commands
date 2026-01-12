@@ -1,0 +1,65 @@
+name: migration-script
+version: 1.0.0
+description: Create database migration scripts
+category: data
+author: scmd team
+license: MIT
+
+prompt: |
+  Create a database migration script.
+
+  {{if .stdin}}
+  Schema changes or requirements:
+  {{.stdin}}
+  {{end}}
+
+  {{if .change}}
+  Change description: {{.change}}
+  {{end}}
+
+  {{if .database}}
+  Database: {{.database}}
+  {{end}}
+
+  Create:
+  1. Forward migration (up):
+     - Schema changes
+     - Data transformations
+     - Index changes
+  2. Rollback migration (down):
+     - Reverse changes safely
+     - Data preservation
+  3. Safety checks:
+     - Backups
+     - Validation
+     - Transaction handling
+
+  Provide:
+  1. Migration script (SQL or ORM)
+  2. Rollback script
+  3. Testing strategy
+  4. Risk assessment
+  5. Execution plan
+  6. Validation queries
+
+  Handle common scenarios:
+  - Add/remove columns
+  - Rename tables/columns
+  - Change data types
+  - Add/remove indexes
+  - Data migrations
+
+args:
+  - name: change
+    description: What needs to change
+    required: false
+
+flags:
+  - name: database
+    description: Database type
+    required: false
+
+examples:
+  - "scmd migration-script 'add email column to users table'"
+  - "cat schema-changes.txt | scmd migration-script --database postgresql"
+  - "scmd migration-script 'rename user_id to account_id'"

@@ -1,0 +1,40 @@
+name: docker-optimize
+version: 1.0.0
+description: Optimize Dockerfile for size, speed, and best practices
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  Optimize the following Dockerfile.
+
+  {{if .stdin}}
+  Dockerfile:
+  {{.stdin}}
+  {{end}}
+
+  Analyze and improve:
+  1. Layer caching efficiency
+  2. Image size reduction
+  3. Build speed optimization
+  4. Security best practices
+  5. Multi-stage builds
+  6. Base image selection
+  7. .dockerignore usage
+
+  Provide:
+  1. Optimized Dockerfile
+  2. Explanation of each improvement
+  3. Before/after image size estimate
+  4. Build time improvements
+  5. Security enhancements
+
+args:
+  - name: dockerfile
+    description: Path to Dockerfile
+    required: false
+
+examples:
+  - "cat Dockerfile | scmd docker-optimize"
+  - "scmd docker-optimize Dockerfile"
+  - "scmd docker-optimize < Dockerfile.prod"

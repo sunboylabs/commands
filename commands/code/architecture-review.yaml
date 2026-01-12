@@ -1,0 +1,49 @@
+name: architecture-review
+version: 1.0.0
+description: Review overall architecture and suggest improvements
+category: code
+author: scmd team
+license: MIT
+
+prompt: |
+  Review the architecture described or shown in the code.
+
+  {{if .stdin}}
+  Architecture/Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .type}}
+  Application type: {{.type}}
+  {{end}}
+
+  Analyze:
+  1. Architectural pattern used (MVC, layered, microservices, etc.)
+  2. Separation of concerns
+  3. Modularity and cohesion
+  4. Coupling and dependencies
+  5. Scalability considerations
+  6. Testability
+  7. Maintainability
+
+  Provide:
+  1. Architecture strengths
+  2. Weaknesses and anti-patterns
+  3. Specific improvement recommendations
+  4. Alternative architectural approaches
+  5. Migration strategy if major changes needed
+
+args:
+  - name: description
+    description: Architecture description
+    required: false
+
+flags:
+  - name: type
+    description: Application type
+    required: false
+
+examples:
+  - "cat ARCHITECTURE.md | scmd architecture-review"
+  - "scmd architecture-review --type microservices < design.txt"
+  - "cat main.go | scmd architecture-review"

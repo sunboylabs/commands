@@ -1,0 +1,60 @@
+name: data-clean
+version: 1.0.0
+description: Clean and sanitize messy data
+category: data
+author: scmd team
+license: MIT
+
+prompt: |
+  Clean and sanitize the following data.
+
+  {{if .stdin}}
+  Data:
+  {{.stdin}}
+  {{end}}
+
+  {{if .data_type}}
+  Data type: {{.data_type}}
+  {{end}}
+
+  {{if .issues}}
+  Known issues: {{.issues}}
+  {{end}}
+
+  Perform:
+  1. Detect data quality issues:
+     - Missing values
+     - Duplicates
+     - Inconsistent formatting
+     - Invalid values
+     - Outliers
+     - Extra whitespace
+  2. Cleaning operations:
+     - Standardize formats
+     - Fill/remove missing values
+     - Deduplicate
+     - Normalize text
+     - Type conversion
+     - Validation
+
+  Provide:
+  1. Cleaned data
+  2. Cleaning report (what was changed)
+  3. Code to perform cleaning (Python/pandas, SQL, etc.)
+  4. Data validation rules
+  5. Quality metrics before/after
+
+args:
+  - name: data_type
+    description: Type of data (CSV, JSON, text, etc.)
+    required: false
+
+flags:
+  - name: issues
+    description: Known data issues
+    required: false
+
+examples:
+  - "cat messy-data.csv | scmd data-clean"
+  - "scmd data-clean --data_type csv --issues 'duplicates and missing values'"
+  - "cat raw-data.json | scmd data-clean --data_type json"

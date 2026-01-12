@@ -1,0 +1,44 @@
+name: error-explain
+version: 1.0.0
+description: Explain error messages in plain language with solutions
+category: debug
+author: scmd team
+license: MIT
+
+prompt: |
+  Explain the following error message and provide solutions.
+
+  {{if .stdin}}
+  Error:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language/framework: {{.language}}
+  {{end}}
+
+  Provide:
+  1. Plain English explanation of the error
+  2. What caused the error
+  3. Where to look in the code
+  4. Step-by-step solutions (multiple if applicable)
+  5. How to prevent this error in the future
+  6. Related errors and issues
+  7. Documentation links
+
+  Make it beginner-friendly and actionable.
+
+args:
+  - name: error
+    description: Error message
+    required: false
+
+flags:
+  - name: language
+    description: Programming language or framework
+    required: false
+
+examples:
+  - "scmd error-explain 'TypeError: Cannot read property of undefined'"
+  - "cat error.log | scmd error-explain --language python"
+  - "npm run build 2>&1 | scmd error-explain"

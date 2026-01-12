@@ -1,0 +1,36 @@
+name: stash-usage
+version: 1.0.0
+description: Guide on using git stash effectively for different scenarios
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Provide guidance on using git stash for the following scenario.
+
+  {{if .stdin}}
+  Current changes:
+  {{.stdin}}
+  {{end}}
+
+  {{if .scenario}}
+  Scenario: {{.scenario}}
+  {{end}}
+
+  Explain:
+  1. When to use stash vs commit
+  2. Stash commands for this scenario
+  3. How to list and apply stashes
+  4. Best practices for stash messages
+  5. How to handle conflicts when applying stashes
+  6. Advanced stash operations (partial stash, create branch from stash, etc.)
+
+args:
+  - name: scenario
+    description: What you want to do with stash
+    required: false
+
+examples:
+  - "scmd stash-usage 'switch branches with uncommitted work'"
+  - "git status | scmd stash-usage"
+  - "scmd stash-usage 'save only specific files'"

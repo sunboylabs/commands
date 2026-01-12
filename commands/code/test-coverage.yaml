@@ -1,0 +1,30 @@
+name: test-coverage
+version: 1.0.0
+description: Analyze test coverage and suggest missing test cases
+category: code
+author: scmd team
+license: MIT
+
+template:
+  name: testing
+  variables:
+    Code: "{{.stdin}}"
+    Language: "{{.language}}"
+
+args:
+  - name: file
+    description: File to analyze test coverage
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+  - name: framework
+    description: Test framework to use
+    required: false
+
+examples:
+  - "cat component.js | scmd test-coverage --framework jest"
+  - "scmd test-coverage service.py --language python --framework pytest"
+  - "cat handler.go | scmd test-coverage --framework testing"

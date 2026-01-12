@@ -1,0 +1,63 @@
+name: penetration-test
+version: 1.0.0
+description: Generate penetration testing plan and guidance
+category: security
+author: scmd team
+license: MIT
+
+prompt: |
+  Create a penetration testing plan.
+
+  {{if .stdin}}
+  Application/system details:
+  {{.stdin}}
+  {{end}}
+
+  {{if .target_type}}
+  Target type: {{.target_type}}
+  {{end}}
+
+  {{if .scope}}
+  Scope: {{.scope}}
+  {{end}}
+
+  Create comprehensive plan:
+  1. Reconnaissance:
+     - Information gathering
+     - Attack surface mapping
+     - Technology identification
+  2. Vulnerability assessment:
+     - Automated scanning
+     - Manual testing
+     - Configuration review
+  3. Exploitation:
+     - Proof of concept
+     - Privilege escalation
+     - Lateral movement
+  4. Post-exploitation:
+     - Data access
+     - Persistence
+     - Clean-up
+
+  Provide:
+  1. Testing methodology
+  2. Tools to use
+  3. Test cases by category
+  4. Reporting template
+  5. Compliance considerations (PCI, HIPAA, etc.)
+  6. Remediation verification
+
+args:
+  - name: target_type
+    description: Type of target (web app, API, network, mobile)
+    required: false
+
+flags:
+  - name: scope
+    description: Testing scope
+    required: false
+
+examples:
+  - "scmd penetration-test 'web application' --scope 'authentication and authorization'"
+  - "cat SYSTEM.md | scmd penetration-test"
+  - "scmd penetration-test --target_type API"

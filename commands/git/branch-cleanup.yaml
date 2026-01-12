@@ -1,0 +1,29 @@
+name: branch-cleanup
+version: 1.0.0
+description: Analyze branches and suggest which ones can be safely deleted
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze the following git branches and suggest cleanup actions.
+
+  {{if .stdin}}
+  Branches:
+  {{.stdin}}
+  {{end}}
+
+  For each branch, determine:
+  1. Whether it's merged into main/master
+  2. Last activity date
+  3. Whether it appears stale
+  4. Safe to delete (yes/no/maybe)
+  5. Recommended action
+
+  Provide git commands to safely clean up branches.
+  Include both local and remote cleanup commands.
+
+examples:
+  - "git branch -v | scmd branch-cleanup"
+  - "git branch -a | scmd branch-cleanup"
+  - "git for-each-ref --sort=-committerdate refs/heads/ | scmd branch-cleanup"

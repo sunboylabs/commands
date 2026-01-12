@@ -1,0 +1,48 @@
+name: terraform-review
+version: 1.0.0
+description: Review Terraform code for best practices and issues
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  Review the following Terraform code.
+
+  {{if .stdin}}
+  Terraform code:
+  {{.stdin}}
+  {{end}}
+
+  Check for:
+  1. Module organization
+  2. Variable usage and validation
+  3. Output definitions
+  4. State management
+  5. Resource naming
+  6. Security best practices
+  7. Cost optimization
+  8. Provider version pinning
+
+  Analyze:
+  1. Code structure and modularity
+  2. DRY principles
+  3. Security issues (hardcoded secrets, open security groups)
+  4. Potential drift issues
+  5. Missing tags
+  6. Lifecycle management
+
+  Provide:
+  1. Issues found
+  2. Improved code
+  3. Best practices recommendations
+  4. Security enhancements
+
+args:
+  - name: file
+    description: Terraform file to review
+    required: false
+
+examples:
+  - "cat main.tf | scmd terraform-review"
+  - "scmd terraform-review variables.tf"
+  - "cat *.tf | scmd terraform-review"

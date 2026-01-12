@@ -1,0 +1,27 @@
+name: security-review
+version: 1.0.0
+description: Comprehensive security code review checking for OWASP vulnerabilities
+category: code
+author: scmd team
+license: MIT
+
+template:
+  name: security-owasp
+  variables:
+    Code: "{{.stdin}}"
+    Language: "{{.language}}"
+
+args:
+  - name: file
+    description: File to review for security issues
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat app.js | scmd security-review"
+  - "scmd security-review auth.py --language python"
+  - "cat api.go | scmd security-review --language go"

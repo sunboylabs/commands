@@ -1,0 +1,47 @@
+name: refactor-suggest
+version: 1.0.0
+description: Suggest refactoring improvements to make code more maintainable
+category: code
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze the following code and suggest refactoring improvements.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  Provide:
+  1. Code quality assessment
+  2. Specific refactoring opportunities:
+     - Extract method/function
+     - Reduce duplication (DRY)
+     - Simplify complex conditionals
+     - Improve naming
+     - Better abstraction
+  3. Refactored code examples
+  4. Benefits of each refactoring
+  5. Step-by-step refactoring plan
+
+  Prioritize refactorings by impact and safety.
+
+args:
+  - name: file
+    description: File to refactor
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat messy.js | scmd refactor-suggest"
+  - "scmd refactor-suggest legacy-code.py --language python"
+  - "cat complex.go | scmd refactor-suggest"

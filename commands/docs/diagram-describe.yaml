@@ -1,0 +1,58 @@
+name: diagram-describe
+version: 1.0.0
+description: Describe system architecture with diagrams in various formats
+category: docs
+author: scmd team
+license: MIT
+
+prompt: |
+  Create architecture diagrams for the system.
+
+  {{if .stdin}}
+  System description:
+  {{.stdin}}
+  {{end}}
+
+  {{if .diagram_type}}
+  Diagram type: {{.diagram_type}}
+  {{end}}
+
+  {{if .format}}
+  Output format: {{.format}}
+  {{end}}
+
+  Generate diagrams in specified format:
+  - Mermaid (markdown-compatible)
+  - PlantUML
+  - DOT/Graphviz
+  - ASCII art
+  - D2
+
+  Diagram types:
+  - System architecture
+  - Component diagram
+  - Sequence diagram
+  - Entity relationship
+  - Deployment diagram
+  - Data flow
+
+  Include:
+  1. Diagram code
+  2. Explanation of components
+  3. Key relationships
+  4. Data flows
+
+args:
+  - name: diagram_type
+    description: Type of diagram to create
+    required: false
+
+flags:
+  - name: format
+    description: Diagram format (mermaid, plantuml, dot, ascii, d2)
+    required: false
+
+examples:
+  - "cat ARCHITECTURE.md | scmd diagram-describe --format mermaid"
+  - "scmd diagram-describe 'microservices architecture' --diagram_type system"
+  - "cat description.txt | scmd diagram-describe --format plantuml"

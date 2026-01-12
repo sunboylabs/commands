@@ -1,0 +1,57 @@
+name: dependency-vuln
+version: 1.0.0
+description: Check dependencies for known vulnerabilities
+category: security
+author: scmd team
+license: MIT
+
+prompt: |
+  Check dependencies for security vulnerabilities.
+
+  {{if .stdin}}
+  Dependencies:
+  {{.stdin}}
+  {{end}}
+
+  {{if .ecosystem}}
+  Ecosystem: {{.ecosystem}}
+  {{end}}
+
+  Analyze:
+  1. Known CVEs
+  2. Vulnerability severity
+  3. Exploitability
+  4. Affected versions
+  5. Fix availability
+  6. Transitive dependencies
+
+  For each vulnerability:
+  1. CVE ID and description
+  2. CVSS score and severity
+  3. Affected versions
+  4. Fixed in version
+  5. Exploit availability
+  6. Mitigation if no fix available
+  7. Upgrade path
+
+  Provide:
+  - Vulnerability summary
+  - Prioritized remediation plan
+  - Update commands
+  - Alternative packages
+  - Risk assessment
+
+args:
+  - name: file
+    description: Dependency file
+    required: false
+
+flags:
+  - name: ecosystem
+    description: Package ecosystem (npm, pip, go, maven, etc.)
+    required: false
+
+examples:
+  - "cat package.json | scmd dependency-vuln --ecosystem npm"
+  - "scmd dependency-vuln requirements.txt --ecosystem pip"
+  - "cat go.mod | scmd dependency-vuln --ecosystem go"

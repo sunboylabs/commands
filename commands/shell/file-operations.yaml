@@ -1,0 +1,54 @@
+name: file-operations
+version: 1.0.0
+description: Generate commands for complex file operations
+category: shell
+author: scmd team
+license: MIT
+
+prompt: |
+  Generate commands for the following file operation.
+
+  {{if .stdin}}
+  Requirements:
+  {{.stdin}}
+  {{end}}
+
+  {{if .operation}}
+  Operation: {{.operation}}
+  {{end}}
+
+  Generate commands for:
+  1. Bulk rename
+  2. Find and replace in files
+  3. Recursive operations
+  4. Permission changes
+  5. Copy/move with conditions
+  6. Archive and compress
+  7. Split and merge
+
+  Provide:
+  1. Command(s) to execute
+  2. Step-by-step explanation
+  3. Dry-run option
+  4. Undo instructions
+  5. Safety checks
+  6. Progress monitoring
+
+  Use appropriate tools:
+  - find
+  - xargs
+  - rename
+  - rsync
+  - tar
+  - fd (modern find)
+  - etc.
+
+args:
+  - name: operation
+    description: File operation to perform
+    required: false
+
+examples:
+  - "scmd file-operations 'rename all .txt files to .md'"
+  - "scmd file-operations 'find and delete empty directories'"
+  - "echo 'copy only modified files to backup' | scmd file-operations"

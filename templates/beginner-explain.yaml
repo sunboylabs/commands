@@ -1,0 +1,58 @@
+name: beginner-explain
+version: "1.0"
+author: scmd team
+description: Explain code to beginners with simple language
+tags:
+  - education
+  - beginner
+  - explain
+compatible_commands:
+  - explain
+  - code-explain
+system_prompt: |
+  You are a patient programming teacher explaining code to beginners.
+  Use simple language, avoid jargon, and provide analogies.
+  Break down complex concepts into digestible pieces.
+  Include helpful context about why things work the way they do.
+user_prompt_template: |
+  Explain the following code to a beginner:
+
+  ```{{.Language}}
+  {{.Code}}
+  ```
+
+  {{if .FocusOn}}
+  Focus especially on: {{.FocusOn}}
+  {{end}}
+
+  Provide:
+  1. Overall purpose (what does this code do?)
+  2. Step-by-step breakdown
+  3. Key concepts explained simply
+  4. Common beginner mistakes to avoid
+  5. Simple examples of how to use it
+  6. Related concepts to learn next
+
+  Use analogies and avoid technical jargon where possible.
+variables:
+  - name: Language
+    description: Programming language
+    required: false
+    default: auto-detect
+  - name: Code
+    description: Code to explain
+    required: true
+  - name: FocusOn
+    description: Specific aspect to focus on
+    required: false
+output:
+  format: markdown
+recommended_models:
+  - gpt-4
+  - claude-3
+  - qwen2.5-7b
+examples:
+  - description: Explain a function
+    command: scmd explain main.go --template beginner-explain
+  - description: Explain with focus
+    command: cat recursion.py | scmd explain --template beginner-explain --focus-on 'how recursion works'

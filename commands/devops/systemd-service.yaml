@@ -1,0 +1,44 @@
+name: systemd-service
+version: 1.0.0
+description: Create systemd service unit files with best practices
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  {{if .stdin}}
+  Review this systemd service file:
+  {{.stdin}}
+
+  Check for:
+  1. Service type appropriateness
+  2. Restart policies
+  3. Security hardening options
+  4. Resource limits
+  5. Dependencies
+  6. User/group configuration
+  7. Environment handling
+
+  Provide improved service file.
+  {{else if .create}}
+  Create a systemd service file for: {{.create}}
+
+  Include:
+  1. Appropriate service type
+  2. ExecStart with proper paths
+  3. Restart policy
+  4. User/group
+  5. Security hardening
+  6. Resource limits
+  7. Logging configuration
+  {{end}}
+
+args:
+  - name: create
+    description: Application to create service for
+    required: false
+
+examples:
+  - "cat myapp.service | scmd systemd-service"
+  - "scmd systemd-service 'Node.js application'"
+  - "scmd systemd-service 'Python Flask app on port 5000'"

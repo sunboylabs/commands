@@ -1,0 +1,48 @@
+name: kubernetes-debug
+version: 1.0.0
+description: Debug Kubernetes issues with troubleshooting guidance
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  Help debug this Kubernetes issue.
+
+  {{if .stdin}}
+  Issue/Logs:
+  {{.stdin}}
+  {{end}}
+
+  {{if .issue}}
+  Problem: {{.issue}}
+  {{end}}
+
+  Provide:
+  1. Analysis of the problem
+  2. Root cause identification
+  3. Debugging commands to run:
+     - kubectl describe
+     - kubectl logs
+     - kubectl get events
+     - kubectl exec
+  4. Common causes for this type of issue
+  5. Step-by-step resolution
+  6. Prevention tips
+
+  Cover common K8s issues:
+  - Pod crashes (CrashLoopBackOff)
+  - ImagePullBackOff
+  - Pending pods
+  - Network/DNS issues
+  - Resource constraints
+  - Configuration errors
+
+args:
+  - name: issue
+    description: Description of the issue
+    required: false
+
+examples:
+  - "kubectl describe pod failing-pod | scmd kubernetes-debug"
+  - "scmd kubernetes-debug 'pod stuck in pending'"
+  - "kubectl logs error-pod | scmd kubernetes-debug"

@@ -1,0 +1,57 @@
+name: secure-headers
+version: 1.0.0
+description: Review and implement security headers
+category: security
+author: scmd team
+license: MIT
+
+prompt: |
+  Review security headers implementation.
+
+  {{if .stdin}}
+  Current headers or configuration:
+  {{.stdin}}
+  {{end}}
+
+  {{if .server}}
+  Server/framework: {{.server}}
+  {{end}}
+
+  Check for essential headers:
+  1. Content-Security-Policy (CSP)
+  2. X-Content-Type-Options
+  3. X-Frame-Options
+  4. Strict-Transport-Security (HSTS)
+  5. X-XSS-Protection
+  6. Referrer-Policy
+  7. Permissions-Policy
+  8. Cross-Origin-* headers
+
+  Analyze:
+  1. Missing headers
+  2. Weak configurations
+  3. Header conflicts
+  4. CSP policy effectiveness
+
+  Provide:
+  - Missing security headers
+  - Recommended values
+  - Server/framework-specific config
+  - CSP policy builder
+  - Testing methodology
+  - Gradual rollout strategy
+
+args:
+  - name: server
+    description: Server or framework
+    required: false
+
+flags:
+  - name: server
+    description: Web server or framework
+    required: false
+
+examples:
+  - "curl -I https://example.com | scmd secure-headers"
+  - "cat nginx.conf | scmd secure-headers --server nginx"
+  - "cat app.js | scmd secure-headers --server express"

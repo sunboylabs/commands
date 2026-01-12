@@ -1,0 +1,57 @@
+name: regex-generate
+version: 1.0.0
+description: Generate regex patterns for matching specific text patterns
+category: data
+author: scmd team
+license: MIT
+
+prompt: |
+  Generate a regex pattern for the following requirement.
+
+  {{if .stdin}}
+  Examples or requirements:
+  {{.stdin}}
+  {{end}}
+
+  {{if .pattern}}
+  Pattern to match: {{.pattern}}
+  {{end}}
+
+  {{if .flavor}}
+  Regex flavor: {{.flavor}}
+  {{end}}
+
+  Provide:
+  1. Regex pattern
+  2. Explanation of each part
+  3. Test examples (matches and non-matches)
+  4. Code snippets for different languages:
+     - JavaScript
+     - Python
+     - Go
+     - Java
+  5. Common gotchas
+  6. Performance considerations
+
+  Handle common patterns:
+  - Email validation
+  - URL matching
+  - Phone numbers
+  - Dates and times
+  - IP addresses
+  - Custom formats
+
+args:
+  - name: pattern
+    description: What to match
+    required: false
+
+flags:
+  - name: flavor
+    description: Regex flavor (PCRE, JavaScript, Python, etc.)
+    required: false
+
+examples:
+  - "scmd regex-generate 'email addresses'"
+  - "scmd regex-generate 'URLs starting with https'"
+  - "echo 'match dates like 2024-01-15' | scmd regex-generate"

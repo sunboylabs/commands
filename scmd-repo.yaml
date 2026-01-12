@@ -1,0 +1,136 @@
+name: official-commands
+version: 1.0.0
+description: Official scmd command repository with 100+ categorized commands
+homepage: https://github.com/scmd/commands
+repository: https://github.com/scmd/commands.git
+author: scmd team
+license: MIT
+
+commands:
+  # Git workflow commands (15)
+  - path: commands/git/commit-conventional.yaml
+  - path: commands/git/commit-fix.yaml
+  - path: commands/git/commit-feature.yaml
+  - path: commands/git/rebase-interactive.yaml
+  - path: commands/git/merge-conflict.yaml
+  - path: commands/git/branch-cleanup.yaml
+  - path: commands/git/log-pretty.yaml
+  - path: commands/git/reset-explained.yaml
+  - path: commands/git/stash-usage.yaml
+  - path: commands/git/cherry-pick.yaml
+  - path: commands/git/bisect-debug.yaml
+  - path: commands/git/reflog-recover.yaml
+  - path: commands/git/submodule-manage.yaml
+  - path: commands/git/workflow-suggest.yaml
+  - path: commands/git/hooks-create.yaml
+
+  # Code analysis commands (15)
+  - path: commands/code/security-review.yaml
+  - path: commands/code/performance-analyze.yaml
+  - path: commands/code/refactor-suggest.yaml
+  - path: commands/code/complexity-reduce.yaml
+  - path: commands/code/bug-find.yaml
+  - path: commands/code/code-explain.yaml
+  - path: commands/code/api-design.yaml
+  - path: commands/code/architecture-review.yaml
+  - path: commands/code/naming-improve.yaml
+  - path: commands/code/pattern-detect.yaml
+  - path: commands/code/dependency-analyze.yaml
+  - path: commands/code/error-handling.yaml
+  - path: commands/code/typing-improve.yaml
+  - path: commands/code/code-smell.yaml
+  - path: commands/code/test-coverage.yaml
+
+  # DevOps commands (15)
+  - path: commands/devops/docker-optimize.yaml
+  - path: commands/devops/docker-compose.yaml
+  - path: commands/devops/dockerfile-review.yaml
+  - path: commands/devops/kubernetes-debug.yaml
+  - path: commands/devops/k8s-manifest.yaml
+  - path: commands/devops/helm-chart.yaml
+  - path: commands/devops/ci-cd-optimize.yaml
+  - path: commands/devops/github-actions.yaml
+  - path: commands/devops/terraform-review.yaml
+  - path: commands/devops/ansible-playbook.yaml
+  - path: commands/devops/nginx-config.yaml
+  - path: commands/devops/systemd-service.yaml
+  - path: commands/devops/monitoring-setup.yaml
+  - path: commands/devops/logging-analyze.yaml
+  - path: commands/devops/backup-strategy.yaml
+
+  # Documentation commands (10)
+  - path: commands/docs/readme-generate.yaml
+  - path: commands/docs/api-docs.yaml
+  - path: commands/docs/changelog-update.yaml
+  - path: commands/docs/contributing-guide.yaml
+  - path: commands/docs/code-comments.yaml
+  - path: commands/docs/tutorial-create.yaml
+  - path: commands/docs/diagram-describe.yaml
+  - path: commands/docs/architecture-doc.yaml
+  - path: commands/docs/license-explain.yaml
+  - path: commands/docs/release-notes.yaml
+
+  # Debugging commands (10)
+  - path: commands/debug/error-explain.yaml
+  - path: commands/debug/stack-trace.yaml
+  - path: commands/debug/memory-leak.yaml
+  - path: commands/debug/performance-profile.yaml
+  - path: commands/debug/race-condition.yaml
+  - path: commands/debug/deadlock-analyze.yaml
+  - path: commands/debug/log-analyze.yaml
+  - path: commands/debug/network-debug.yaml
+  - path: commands/debug/database-query.yaml
+  - path: commands/debug/crash-analyze.yaml
+
+  # Data processing commands (10)
+  - path: commands/data/json-transform.yaml
+  - path: commands/data/csv-analyze.yaml
+  - path: commands/data/sql-optimize.yaml
+  - path: commands/data/regex-generate.yaml
+  - path: commands/data/data-clean.yaml
+  - path: commands/data/etl-design.yaml
+  - path: commands/data/schema-design.yaml
+  - path: commands/data/migration-script.yaml
+  - path: commands/data/validation-rules.yaml
+  - path: commands/data/format-convert.yaml
+
+  # Security commands (15)
+  - path: commands/security/owasp-audit.yaml
+  - path: commands/security/sql-injection.yaml
+  - path: commands/security/xss-detect.yaml
+  - path: commands/security/auth-review.yaml
+  - path: commands/security/crypto-review.yaml
+  - path: commands/security/secrets-scan.yaml
+  - path: commands/security/permissions-audit.yaml
+  - path: commands/security/dependency-vuln.yaml
+  - path: commands/security/api-security.yaml
+  - path: commands/security/input-validation.yaml
+  - path: commands/security/session-security.yaml
+  - path: commands/security/cors-policy.yaml
+  - path: commands/security/rate-limiting.yaml
+  - path: commands/security/secure-headers.yaml
+  - path: commands/security/penetration-test.yaml
+
+  # Shell utility commands (10)
+  - path: commands/shell/command-explain.yaml
+  - path: commands/shell/script-improve.yaml
+  - path: commands/shell/pipeline-build.yaml
+  - path: commands/shell/cron-schedule.yaml
+  - path: commands/shell/file-operations.yaml
+  - path: commands/shell/process-manage.yaml
+  - path: commands/shell/permissions-fix.yaml
+  - path: commands/shell/archive-extract.yaml
+  - path: commands/shell/network-tools.yaml
+  - path: commands/shell/system-info.yaml
+
+templates:
+  - path: templates/git-conventional.yaml
+  - path: templates/security-owasp.yaml
+  - path: templates/performance-analysis.yaml
+  - path: templates/code-review.yaml
+  - path: templates/api-design.yaml
+  - path: templates/testing.yaml
+  - path: templates/documentation.yaml
+  - path: templates/beginner-explain.yaml
+  - path: templates/devops-best-practices.yaml
+  - path: templates/debugging.yaml

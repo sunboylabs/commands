@@ -1,0 +1,44 @@
+name: command-explain
+version: 1.0.0
+description: Explain shell commands in plain language
+category: shell
+author: scmd team
+license: MIT
+
+prompt: |
+  Explain the following shell command in plain language.
+
+  {{if .stdin}}
+  Command:
+  {{.stdin}}
+  {{end}}
+
+  {{if .command}}
+  Command: {{.command}}
+  {{end}}
+
+  Provide:
+  1. Plain English explanation
+  2. Break down of each part:
+     - Command name and purpose
+     - Options/flags and their meaning
+     - Arguments
+     - Pipes and redirections
+     - Special characters
+  3. What the command does
+  4. Potential side effects or risks
+  5. Safer alternatives if risky
+  6. Related commands
+  7. Example output
+
+  Make it beginner-friendly.
+
+args:
+  - name: command
+    description: Shell command to explain
+    required: false
+
+examples:
+  - "scmd command-explain 'find . -name \"*.log\" -mtime +7 -delete'"
+  - "echo 'tar -czf backup.tar.gz /data' | scmd command-explain"
+  - "scmd command-explain 'ps aux | grep nginx | awk {print $2} | xargs kill'"

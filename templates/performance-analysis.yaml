@@ -1,0 +1,64 @@
+name: performance-analysis
+version: "1.0"
+author: scmd team
+description: Performance optimization and bottleneck analysis
+tags:
+  - performance
+  - optimization
+  - profiling
+compatible_commands:
+  - review
+  - explain
+  - performance-analyze
+system_prompt: |
+  You are a performance optimization expert.
+  Analyze code for performance bottlenecks, algorithmic complexity,
+  and suggest concrete optimizations.
+  Provide Big O analysis where relevant.
+user_prompt_template: |
+  Analyze the following {{.Language}} code for performance:
+
+  ```{{.Language}}
+  {{.Code}}
+  ```
+
+  Focus on:
+  1. Time complexity (Big O)
+  2. Space complexity
+  3. Bottlenecks and hot paths
+  4. Memory allocation patterns
+  5. Loop optimizations
+  6. Caching opportunities
+  7. Algorithmic improvements
+
+  {{if .Context}}
+  Context: {{.Context}}
+  {{end}}
+
+  Provide:
+  - Current complexity analysis
+  - Identified bottlenecks
+  - Optimization suggestions with code examples
+  - Expected performance impact
+variables:
+  - name: Language
+    description: Programming language
+    required: false
+    default: auto-detect
+  - name: Code
+    description: Code to analyze
+    required: true
+  - name: Context
+    description: Performance requirements or constraints
+    required: false
+output:
+  format: markdown
+recommended_models:
+  - gpt-4
+  - claude-3
+  - qwen2.5-7b
+examples:
+  - description: Analyze function performance
+    command: cat algorithm.py | scmd review --template performance-analysis
+  - description: Analyze with context
+    command: scmd review slow_function.js --template performance-analysis --context 'needs to handle 10k items'

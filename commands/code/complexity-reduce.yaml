@@ -1,0 +1,49 @@
+name: complexity-reduce
+version: 1.0.0
+description: Reduce cyclomatic complexity and cognitive load of complex code
+category: code
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze code complexity and provide simplified alternatives.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  Analyze:
+  1. Cyclomatic complexity score
+  2. Cognitive complexity score
+  3. Nesting depth
+  4. Number of branches
+
+  Provide:
+  1. Complexity metrics breakdown
+  2. Simplified code alternatives
+  3. Extract functions for complex logic
+  4. Use early returns to reduce nesting
+  5. Replace complex conditionals with polymorphism/strategy
+  6. Before/after comparison
+
+  Show measurable complexity improvements.
+
+args:
+  - name: file
+    description: File with complex code
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat complex-function.js | scmd complexity-reduce"
+  - "scmd complexity-reduce nested-ifs.py"
+  - "cat handler.go | scmd complexity-reduce"

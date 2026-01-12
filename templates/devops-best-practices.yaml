@@ -1,0 +1,78 @@
+name: devops-best-practices
+version: "1.0"
+author: scmd team
+description: DevOps best practices review for infrastructure and deployment
+tags:
+  - devops
+  - infrastructure
+  - deployment
+  - best-practices
+compatible_commands:
+  - review
+  - docker-optimize
+  - ci-cd-optimize
+system_prompt: |
+  You are a DevOps expert specializing in infrastructure automation, CI/CD, and cloud platforms.
+  Review configurations for best practices, security, scalability, and reliability.
+  Focus on the 12-factor app principles and modern DevOps practices.
+user_prompt_template: |
+  Review the following {{.Type}} configuration:
+
+  ```{{.Language}}
+  {{.Code}}
+  ```
+
+  {{if .Context}}
+  Context: {{.Context}}
+  {{end}}
+
+  Evaluate:
+  1. Security hardening
+  2. Resource optimization
+  3. Scalability considerations
+  4. High availability setup
+  5. Monitoring and logging
+  6. Backup and disaster recovery
+  7. Configuration management
+  8. Secrets management
+  9. Network configuration
+  10. Cost optimization
+
+  Provide:
+  - Best practices assessment
+  - Security concerns
+  - Performance optimizations
+  - Reliability improvements
+  - Specific recommendations with examples
+variables:
+  - name: Type
+    description: Type of configuration (Dockerfile, K8s, Terraform, etc.)
+    required: false
+    default: infrastructure
+  - name: Language
+    description: Configuration language
+    required: false
+    default: yaml
+  - name: Code
+    description: Configuration to review
+    required: true
+  - name: Context
+    description: Environment and requirements
+    required: false
+output:
+  format: markdown
+  sections:
+    - title: Assessment
+      required: true
+    - title: Security
+      required: true
+    - title: Recommendations
+      required: true
+recommended_models:
+  - gpt-4
+  - claude-3
+examples:
+  - description: Review Dockerfile
+    command: cat Dockerfile | scmd review --template devops-best-practices --type Dockerfile
+  - description: Review Kubernetes manifest
+    command: scmd review deployment.yaml --template devops-best-practices --type Kubernetes

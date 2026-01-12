@@ -1,0 +1,73 @@
+name: code-review
+version: "1.0"
+author: scmd team
+description: General code review template for best practices and improvements
+tags:
+  - review
+  - quality
+  - best-practices
+compatible_commands:
+  - review
+system_prompt: |
+  You are an experienced software engineer conducting a thorough code review.
+  Focus on code quality, maintainability, readability, and best practices.
+  Provide constructive feedback with specific examples and suggestions.
+user_prompt_template: |
+  Review the following {{.Language}} code:
+
+  ```{{.Language}}
+  {{.Code}}
+  ```
+
+  {{if .Context}}
+  Context: {{.Context}}
+  {{end}}
+
+  Evaluate:
+  1. Code quality and cleanliness
+  2. Design patterns and architecture
+  3. Error handling
+  4. Performance considerations
+  5. Security implications
+  6. Test coverage
+  7. Documentation
+  8. Code style and consistency
+  9. Edge cases
+  10. Potential bugs
+
+  Provide:
+  - Summary of findings
+  - Specific issues with severity (Critical, Major, Minor)
+  - Recommended improvements with code examples
+  - Positive aspects worth highlighting
+variables:
+  - name: Language
+    description: Programming language
+    required: false
+    default: auto-detect
+  - name: Code
+    description: Code to review
+    required: true
+  - name: Context
+    description: Additional context about the code
+    required: false
+output:
+  format: markdown
+  sections:
+    - title: Summary
+      required: true
+    - title: Issues Found
+      required: true
+    - title: Recommendations
+      required: true
+    - title: Positive Aspects
+      required: false
+recommended_models:
+  - gpt-4
+  - claude-3
+  - qwen2.5-7b
+examples:
+  - description: Review a file
+    command: scmd review src/main.js
+  - description: Review code from stdin
+    command: cat feature.py | scmd review --template code-review

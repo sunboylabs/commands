@@ -1,0 +1,48 @@
+name: hooks-create
+version: 1.0.0
+description: Create git hooks for common use cases (pre-commit, pre-push, etc.)
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Create git hooks for the specified use case.
+
+  {{if .hook_type}}
+  Hook type: {{.hook_type}}
+  {{end}}
+
+  {{if .purpose}}
+  Purpose: {{.purpose}}
+  {{end}}
+
+  {{if .stdin}}
+  Requirements:
+  {{.stdin}}
+  {{end}}
+
+  Generate:
+  1. Complete hook script with error handling
+  2. Installation instructions
+  3. How to bypass when needed
+  4. Testing the hook
+  5. Common use cases for this hook type
+
+  Popular hooks to create:
+  - pre-commit: linting, formatting, tests
+  - commit-msg: message format validation
+  - pre-push: run tests before push
+  - post-merge: dependency updates
+
+args:
+  - name: hook_type
+    description: Hook type (pre-commit, pre-push, etc.)
+    required: false
+  - name: purpose
+    description: What the hook should do
+    required: false
+
+examples:
+  - "scmd hooks-create pre-commit 'run linter'"
+  - "scmd hooks-create commit-msg 'validate conventional commits'"
+  - "scmd hooks-create pre-push 'run tests'"

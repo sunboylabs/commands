@@ -1,0 +1,45 @@
+name: docker-compose
+version: 1.0.0
+description: Generate or review docker-compose.yml with best practices
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  {{if .stdin}}
+  Review and improve this docker-compose.yml:
+  {{.stdin}}
+  {{else if .generate}}
+  Generate a docker-compose.yml for: {{.generate}}
+  {{end}}
+
+  {{if .stdin}}
+  Check for:
+  1. Service dependencies and ordering
+  2. Volume management
+  3. Network configuration
+  4. Environment variable handling
+  5. Health checks
+  6. Resource limits
+  7. Security settings
+
+  Provide improved version with explanations.
+  {{else}}
+  Generate complete docker-compose.yml with:
+  1. All necessary services
+  2. Proper networking
+  3. Volume persistence
+  4. Environment configuration
+  5. Health checks
+  6. Development vs production profiles
+  {{end}}
+
+args:
+  - name: generate
+    description: Services to generate compose file for
+    required: false
+
+examples:
+  - "cat docker-compose.yml | scmd docker-compose"
+  - "scmd docker-compose 'web app with postgres and redis'"
+  - "scmd docker-compose < compose.yml"

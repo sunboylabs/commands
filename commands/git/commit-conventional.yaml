@@ -1,0 +1,26 @@
+name: commit-conventional
+version: 1.0.0
+description: Generate conventional commit messages following the Conventional Commits specification
+category: git
+author: scmd team
+license: MIT
+
+template:
+  name: git-conventional
+  variables:
+    Changes: "{{.stdin}}"
+
+args:
+  - name: changes
+    description: Git diff or description of changes
+    required: false
+
+flags:
+  - name: type
+    description: Commit type (feat, fix, docs, etc.)
+    required: false
+
+examples:
+  - "git diff | scmd commit-conventional"
+  - "git diff --staged | scmd commit-conventional --type feat"
+  - "scmd commit-conventional 'added user authentication'"

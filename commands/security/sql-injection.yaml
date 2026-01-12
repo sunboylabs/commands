@@ -1,0 +1,54 @@
+name: sql-injection
+version: 1.0.0
+description: Detect SQL injection vulnerabilities
+category: security
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze code for SQL injection vulnerabilities.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  Check for:
+  1. String concatenation in SQL queries
+  2. Unparameterized queries
+  3. Dynamic SQL construction
+  4. User input in queries
+  5. ORM misuse
+  6. Stored procedure vulnerabilities
+
+  For each vulnerability:
+  1. Exact location
+  2. Severity rating
+  3. Attack scenario
+  4. Secure code example
+  5. Prevention best practices
+
+  Provide:
+  - Safe query patterns for the language/framework
+  - Parameterized query examples
+  - Input validation strategies
+  - Testing methods
+
+args:
+  - name: file
+    description: File to check
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat database.js | scmd sql-injection"
+  - "scmd sql-injection queries.py --language python"
+  - "cat handler.php | scmd sql-injection --language php"

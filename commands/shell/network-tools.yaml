@@ -1,0 +1,52 @@
+name: network-tools
+version: 1.0.0
+description: Generate network diagnostic and utility commands
+category: shell
+author: scmd team
+license: MIT
+
+prompt: |
+  Generate network utility commands.
+
+  {{if .stdin}}
+  Requirements or issue:
+  {{.stdin}}
+  {{end}}
+
+  {{if .task}}
+  Task: {{.task}}
+  {{end}}
+
+  Generate commands for:
+  1. Connectivity testing (ping, traceroute)
+  2. Port scanning (nc, nmap)
+  3. DNS lookup (dig, nslookup, host)
+  4. HTTP requests (curl, wget)
+  5. Network statistics (netstat, ss)
+  6. Bandwidth testing
+  7. Packet capture (tcpdump)
+
+  Common tasks:
+  - Test if port is open
+  - Check DNS resolution
+  - Download file
+  - Test API endpoint
+  - Find process on port
+  - Monitor connections
+
+  Provide:
+  1. Command to execute
+  2. Explanation
+  3. Expected output
+  4. Troubleshooting tips
+  5. Alternative tools
+
+args:
+  - name: task
+    description: Network task to perform
+    required: false
+
+examples:
+  - "scmd network-tools 'test if port 443 is open on example.com'"
+  - "scmd network-tools 'check DNS for domain.com'"
+  - "echo 'download file with resume support' | scmd network-tools"

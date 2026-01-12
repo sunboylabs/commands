@@ -1,0 +1,30 @@
+name: commit-feature
+version: 1.0.0
+description: Generate commit message for new features with motivation and implementation details
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze the following code changes and generate a conventional commit message for a new feature.
+
+  Format the commit message as:
+  feat(scope): brief description
+
+  Include:
+  - Feature description
+  - Motivation/use case
+  - Key implementation details
+  - Breaking changes (if any)
+
+  Changes:
+  {{.stdin}}
+
+args:
+  - name: diff
+    description: Git diff output
+    required: false
+
+examples:
+  - "git diff | scmd commit-feature"
+  - "git diff --staged | scmd commit-feature"

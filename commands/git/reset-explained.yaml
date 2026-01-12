@@ -1,0 +1,37 @@
+name: reset-explained
+version: 1.0.0
+description: Explain git reset options and recommend the right one for your situation
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Explain git reset options and recommend the appropriate one.
+
+  {{if .stdin}}
+  Current situation:
+  {{.stdin}}
+  {{end}}
+
+  {{if .scenario}}
+  Scenario: {{.scenario}}
+  {{end}}
+
+  Explain:
+  1. Difference between --soft, --mixed, and --hard
+  2. What each option affects (HEAD, index, working directory)
+  3. Which option is appropriate for this situation
+  4. Exact command to run
+  5. How to undo if something goes wrong
+
+  Include visual diagrams to illustrate the differences.
+
+args:
+  - name: scenario
+    description: Describe what you want to achieve
+    required: false
+
+examples:
+  - "scmd reset-explained 'undo last commit but keep changes'"
+  - "git status | scmd reset-explained"
+  - "scmd reset-explained 'remove all uncommitted changes'"

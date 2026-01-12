@@ -1,0 +1,51 @@
+name: api-docs
+version: 1.0.0
+description: Generate API documentation from code or specifications
+category: docs
+author: scmd team
+license: MIT
+
+prompt: |
+  Generate API documentation from the following code or specification.
+
+  {{if .stdin}}
+  Code/Spec:
+  {{.stdin}}
+  {{end}}
+
+  {{if .format}}
+  Output format: {{.format}}
+  {{end}}
+
+  Generate:
+  1. API overview and base URL
+  2. Authentication requirements
+  3. Endpoints documentation:
+     - Method and path
+     - Description
+     - Request parameters
+     - Request body schema
+     - Response schema
+     - Example requests
+     - Example responses
+     - Error codes
+  4. Rate limiting info
+  5. Pagination details
+  6. Versioning strategy
+
+  Format options: markdown, OpenAPI/Swagger, HTML
+
+args:
+  - name: file
+    description: API code or spec file
+    required: false
+
+flags:
+  - name: format
+    description: Output format (markdown, openapi, html)
+    required: false
+
+examples:
+  - "cat routes.js | scmd api-docs --format markdown"
+  - "scmd api-docs api.py --format openapi"
+  - "cat handlers.go | scmd api-docs"

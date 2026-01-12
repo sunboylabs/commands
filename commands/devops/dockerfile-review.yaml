@@ -1,0 +1,22 @@
+name: dockerfile-review
+version: 1.0.0
+description: Review Dockerfile for best practices and security
+category: devops
+author: scmd team
+license: MIT
+
+template:
+  name: devops-best-practices
+  variables:
+    Config: "{{.stdin}}"
+    Type: "Dockerfile"
+
+args:
+  - name: dockerfile
+    description: Path to Dockerfile
+    required: false
+
+examples:
+  - "cat Dockerfile | scmd dockerfile-review"
+  - "scmd dockerfile-review Dockerfile"
+  - "scmd dockerfile-review Dockerfile.production"

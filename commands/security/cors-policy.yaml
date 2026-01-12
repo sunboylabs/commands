@@ -1,0 +1,58 @@
+name: cors-policy
+version: 1.0.0
+description: Review CORS policy configuration
+category: security
+author: scmd team
+license: MIT
+
+prompt: |
+  Review CORS (Cross-Origin Resource Sharing) configuration.
+
+  {{if .stdin}}
+  CORS configuration or code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .framework}}
+  Framework: {{.framework}}
+  {{end}}
+
+  Check for:
+  1. Wildcard (*) origin in production
+  2. Credentials with wildcard origin
+  3. Null origin handling
+  4. Allowed methods
+  5. Allowed headers
+  6. Exposed headers
+  7. Max age settings
+  8. Pre-flight handling
+
+  Analyze:
+  1. Security risks in current config
+  2. Overly permissive settings
+  3. Missing restrictions
+  4. Credential handling
+  5. Attack scenarios
+
+  Provide:
+  - Security issues found
+  - Recommended CORS policy
+  - Environment-specific configs
+  - Framework-specific implementation
+  - Testing methods
+  - Documentation
+
+args:
+  - name: file
+    description: File with CORS config
+    required: false
+
+flags:
+  - name: framework
+    description: Web framework or server
+    required: false
+
+examples:
+  - "cat server.js | scmd cors-policy"
+  - "scmd cors-policy nginx.conf --framework nginx"
+  - "cat app.py | scmd cors-policy --framework flask"

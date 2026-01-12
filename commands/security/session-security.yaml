@@ -1,0 +1,58 @@
+name: session-security
+version: 1.0.0
+description: Review session management security
+category: security
+author: scmd team
+license: MIT
+
+prompt: |
+  Review session management implementation.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .framework}}
+  Framework: {{.framework}}
+  {{end}}
+
+  Check for:
+  1. Session ID generation
+  2. Session storage
+  3. Session expiration
+  4. Session fixation prevention
+  5. HttpOnly and Secure flags
+  6. SameSite attribute
+  7. Session invalidation on logout
+  8. Concurrent session handling
+  9. Session hijacking prevention
+
+  Analyze:
+  1. Session cookie configuration
+  2. Session regeneration
+  3. Timeout settings
+  4. Token rotation
+  5. Cross-site request forgery protection
+
+  Provide:
+  - Security issues
+  - Cookie configuration recommendations
+  - Session lifecycle improvements
+  - Framework-specific best practices
+  - Testing methodology
+
+args:
+  - name: file
+    description: File with session code
+    required: false
+
+flags:
+  - name: framework
+    description: Web framework
+    required: false
+
+examples:
+  - "cat session.js | scmd session-security"
+  - "scmd session-security auth.py --framework flask"
+  - "cat middleware.go | scmd session-security"

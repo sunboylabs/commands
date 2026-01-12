@@ -1,0 +1,30 @@
+name: code-explain
+version: 1.0.0
+description: Explain code in simple terms for beginners or documentation
+category: code
+author: scmd team
+license: MIT
+
+template:
+  name: beginner-explain
+  variables:
+    Code: "{{.stdin}}"
+    Language: "{{.language}}"
+
+args:
+  - name: file
+    description: File to explain
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+  - name: level
+    description: Explanation level (beginner, intermediate, advanced)
+    required: false
+
+examples:
+  - "cat algorithm.js | scmd code-explain"
+  - "scmd code-explain complex.py --level beginner"
+  - "cat crypto.go | scmd code-explain --language go"

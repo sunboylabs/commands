@@ -1,0 +1,33 @@
+name: log-pretty
+version: 1.0.0
+description: Format git log output in a beautiful, readable format with summaries
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Transform the following git log into a beautiful, readable format.
+
+  {{if .stdin}}
+  Git log:
+  {{.stdin}}
+  {{end}}
+
+  Create:
+  1. Timeline visualization with branches
+  2. Grouped commits by type (feat, fix, docs, etc.)
+  3. Summary statistics (commits per author, files changed, etc.)
+  4. Key highlights and milestones
+  5. Release notes formatted sections
+
+  Use formatting to make it easy to scan and understand the project history.
+
+args:
+  - name: range
+    description: Commit range to format
+    required: false
+
+examples:
+  - "git log --oneline -20 | scmd log-pretty"
+  - "git log --stat | scmd log-pretty"
+  - "git log main..feature-branch | scmd log-pretty"

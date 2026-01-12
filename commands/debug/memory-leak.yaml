@@ -1,0 +1,52 @@
+name: memory-leak
+version: 1.0.0
+description: Debug memory leaks by analyzing code and heap dumps
+category: debug
+author: scmd team
+license: MIT
+
+prompt: |
+  Help debug a memory leak.
+
+  {{if .stdin}}
+  Code or heap dump analysis:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  {{if .symptoms}}
+  Symptoms: {{.symptoms}}
+  {{end}}
+
+  Analyze:
+  1. Common memory leak patterns for this language
+  2. Potential leak sources in the code
+  3. Object retention issues
+  4. Event listener cleanup
+  5. Circular references
+  6. Resource disposal
+
+  Provide:
+  1. Likely cause of the leak
+  2. How to confirm the leak
+  3. Code changes to fix it
+  4. Tools to use for profiling
+  5. Prevention best practices
+
+args:
+  - name: symptoms
+    description: Memory leak symptoms
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat component.js | scmd memory-leak --language javascript"
+  - "scmd memory-leak 'heap keeps growing' --language go"
+  - "cat heap-dump.txt | scmd memory-leak"

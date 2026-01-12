@@ -1,0 +1,42 @@
+name: k8s-manifest
+version: 1.0.0
+description: Review Kubernetes manifests for best practices and issues
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  Review the following Kubernetes manifest.
+
+  {{if .stdin}}
+  Manifest:
+  {{.stdin}}
+  {{end}}
+
+  Check for:
+  1. Resource limits and requests
+  2. Liveness and readiness probes
+  3. Security context
+  4. Labels and annotations
+  5. Update strategy
+  6. Pod disruption budgets
+  7. Network policies
+  8. RBAC configuration
+  9. Secrets management
+
+  Provide:
+  1. Issues found with severity
+  2. Best practices recommendations
+  3. Improved manifest
+  4. Security enhancements
+  5. Production-readiness checklist
+
+args:
+  - name: manifest
+    description: Path to manifest file
+    required: false
+
+examples:
+  - "cat deployment.yaml | scmd k8s-manifest"
+  - "scmd k8s-manifest service.yaml"
+  - "cat *.yaml | scmd k8s-manifest"

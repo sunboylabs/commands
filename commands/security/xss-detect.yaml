@@ -1,0 +1,56 @@
+name: xss-detect
+version: 1.0.0
+description: Detect Cross-Site Scripting (XSS) vulnerabilities
+category: security
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze code for XSS vulnerabilities.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .framework}}
+  Framework: {{.framework}}
+  {{end}}
+
+  Check for:
+  1. Unescaped user input in HTML
+  2. Unsafe innerHTML usage
+  3. Missing Content-Security-Policy
+  4. DOM-based XSS
+  5. Reflected XSS
+  6. Stored XSS
+  7. Unsafe eval() usage
+
+  For each vulnerability:
+  1. Location and context
+  2. XSS type (reflected, stored, DOM)
+  3. Severity
+  4. Exploit example
+  5. Secure fix
+  6. Framework-specific solutions
+
+  Provide:
+  - Proper escaping/sanitization
+  - CSP recommendations
+  - Safe templating practices
+  - Testing payloads
+
+args:
+  - name: file
+    description: File to check
+    required: false
+
+flags:
+  - name: framework
+    description: Web framework
+    required: false
+
+examples:
+  - "cat component.jsx | scmd xss-detect --framework react"
+  - "scmd xss-detect template.html"
+  - "cat view.py | scmd xss-detect --framework django"

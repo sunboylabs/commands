@@ -1,0 +1,61 @@
+name: archive-extract
+version: 1.0.0
+description: Generate commands for archiving and extracting files
+category: shell
+author: scmd team
+license: MIT
+
+prompt: |
+  Generate archive/extract commands.
+
+  {{if .stdin}}
+  Requirements:
+  {{.stdin}}
+  {{end}}
+
+  {{if .operation}}
+  Operation: {{.operation}}
+  {{end}}
+
+  {{if .format}}
+  Format: {{.format}}
+  {{end}}
+
+  Generate commands for:
+  1. Create archives (tar, zip, 7z)
+  2. Extract archives
+  3. Compression (gzip, bzip2, xz)
+  4. Split large archives
+  5. List archive contents
+  6. Update archives
+
+  Handle formats:
+  - .tar.gz / .tgz
+  - .tar.bz2
+  - .tar.xz
+  - .zip
+  - .7z
+  - .rar
+
+  Provide:
+  1. Command to execute
+  2. Explanation of flags
+  3. Compression ratio estimates
+  4. Extraction safety (list first)
+  5. Progress monitoring
+  6. Verification
+
+args:
+  - name: operation
+    description: Archive or extract
+    required: false
+
+flags:
+  - name: format
+    description: Archive format
+    required: false
+
+examples:
+  - "scmd archive-extract 'create compressed backup of /data'"
+  - "scmd archive-extract extract --format tar.gz"
+  - "echo 'extract backup.zip safely' | scmd archive-extract"

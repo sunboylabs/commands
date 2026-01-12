@@ -1,0 +1,60 @@
+name: format-convert
+version: 1.0.0
+description: Convert data between different formats (JSON, CSV, YAML, XML, etc.)
+category: data
+author: scmd team
+license: MIT
+
+prompt: |
+  Convert data from one format to another.
+
+  {{if .stdin}}
+  Input data:
+  {{.stdin}}
+  {{end}}
+
+  {{if .from_format}}
+  From format: {{.from_format}}
+  {{end}}
+
+  {{if .to_format}}
+  To format: {{.to_format}}
+  {{end}}
+
+  Perform conversion with:
+  1. Format detection (if not specified)
+  2. Structure preservation
+  3. Data type handling
+  4. Encoding handling
+  5. Pretty formatting
+
+  Supported formats:
+  - JSON
+  - CSV
+  - YAML
+  - XML
+  - TOML
+  - INI
+  - Parquet
+  - Excel
+
+  Provide:
+  1. Converted data
+  2. Conversion command/code
+  3. Any data loss warnings
+  4. Validation of output
+
+args:
+  - name: from_format
+    description: Source format
+    required: false
+
+flags:
+  - name: to_format
+    description: Target format
+    required: true
+
+examples:
+  - "cat data.json | scmd format-convert --to_format csv"
+  - "scmd format-convert --from_format yaml --to_format json < config.yaml"
+  - "cat data.xml | scmd format-convert --to_format json"

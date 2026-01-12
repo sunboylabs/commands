@@ -1,0 +1,55 @@
+name: performance-profile
+version: 1.0.0
+description: Profile code performance and identify bottlenecks
+category: debug
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze performance profiling data.
+
+  {{if .stdin}}
+  Profile data or code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  {{if .tool}}
+  Profiling tool: {{.tool}}
+  {{end}}
+
+  Analyze:
+  1. Hotspots (most time-consuming functions)
+  2. CPU usage patterns
+  3. Memory allocation patterns
+  4. I/O bottlenecks
+  5. Blocking operations
+  6. Inefficient algorithms
+
+  Provide:
+  1. Performance bottleneck summary
+  2. Optimization recommendations
+  3. Expected improvements
+  4. Code examples for optimizations
+  5. Profiling best practices
+
+args:
+  - name: profile_file
+    description: Profile output file
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+  - name: tool
+    description: Profiling tool used
+    required: false
+
+examples:
+  - "cat profile.txt | scmd performance-profile"
+  - "scmd performance-profile slow-function.py --language python"
+  - "go tool pprof -text profile.pb.gz | scmd performance-profile --tool pprof"

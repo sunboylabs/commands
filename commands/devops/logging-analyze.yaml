@@ -1,0 +1,40 @@
+name: logging-analyze
+version: 1.0.0
+description: Analyze application logs to find issues and patterns
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze the following logs.
+
+  {{if .stdin}}
+  Logs:
+  {{.stdin}}
+  {{end}}
+
+  Perform:
+  1. Error pattern detection
+  2. Frequency analysis
+  3. Timeline of events
+  4. Correlation of related errors
+  5. Root cause identification
+  6. Performance issues detection
+
+  Provide:
+  1. Summary of issues found
+  2. Error categories and counts
+  3. Critical vs warning vs info breakdown
+  4. Recommended actions
+  5. Queries to find similar issues
+  6. Logging improvements suggestions
+
+args:
+  - name: logfile
+    description: Log file to analyze
+    required: false
+
+examples:
+  - "cat application.log | scmd logging-analyze"
+  - "scmd logging-analyze /var/log/app/error.log"
+  - "tail -1000 app.log | scmd logging-analyze"

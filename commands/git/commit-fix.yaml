@@ -1,0 +1,29 @@
+name: commit-fix
+version: 1.0.0
+description: Generate commit message for bug fixes with detailed explanation
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze the following code changes and generate a conventional commit message for a bug fix.
+
+  Format the commit message as:
+  fix(scope): brief description
+
+  Detailed explanation of:
+  - What bug was fixed
+  - Root cause
+  - How the fix resolves it
+
+  Changes:
+  {{.stdin}}
+
+args:
+  - name: diff
+    description: Git diff output
+    required: false
+
+examples:
+  - "git diff | scmd commit-fix"
+  - "git diff --staged | scmd commit-fix"

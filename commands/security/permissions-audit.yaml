@@ -1,0 +1,56 @@
+name: permissions-audit
+version: 1.0.0
+description: Audit file permissions and access control
+category: security
+author: scmd team
+license: MIT
+
+prompt: |
+  Audit permissions and access control.
+
+  {{if .stdin}}
+  Permission info or code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .type}}
+  Audit type: {{.type}}
+  {{end}}
+
+  Check for:
+  1. Overly permissive file permissions
+  2. World-readable sensitive files
+  3. World-writable files
+  4. SUID/SGID binaries
+  5. Access control logic flaws
+  6. Privilege escalation risks
+  7. Least privilege violations
+
+  Analyze:
+  1. File system permissions
+  2. Application-level permissions
+  3. RBAC implementation
+  4. Authorization checks
+  5. Vertical privilege escalation
+  6. Horizontal privilege escalation
+
+  Provide:
+  - Security issues found
+  - Recommended permissions
+  - Access control improvements
+  - Testing methodology
+
+args:
+  - name: type
+    description: Audit type (filesystem, application)
+    required: false
+
+flags:
+  - name: type
+    description: What to audit
+    required: false
+
+examples:
+  - "ls -la | scmd permissions-audit --type filesystem"
+  - "cat auth-middleware.js | scmd permissions-audit --type application"
+  - "find . -perm -002 | scmd permissions-audit"

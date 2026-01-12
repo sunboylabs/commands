@@ -1,0 +1,60 @@
+name: rate-limiting
+version: 1.0.0
+description: Implement rate limiting to prevent abuse
+category: security
+author: scmd team
+license: MIT
+
+prompt: |
+  Design or review rate limiting implementation.
+
+  {{if .stdin}}
+  Current implementation or requirements:
+  {{.stdin}}
+  {{end}}
+
+  {{if .framework}}
+  Framework: {{.framework}}
+  {{end}}
+
+  {{if .strategy}}
+  Strategy: {{.strategy}}
+  {{end}}
+
+  Design:
+  1. Rate limiting algorithms:
+     - Token bucket
+     - Leaky bucket
+     - Fixed window
+     - Sliding window
+  2. Limits per:
+     - IP address
+     - User account
+     - API key
+     - Endpoint
+  3. Storage mechanism (memory, Redis, etc.)
+  4. Response headers (X-RateLimit-*)
+  5. Bypass for trusted clients
+
+  Provide:
+  - Rate limiting implementation
+  - Configuration recommendations
+  - Error responses (429)
+  - Monitoring and logging
+  - Testing approach
+  - Framework-specific code
+
+args:
+  - name: strategy
+    description: Rate limiting strategy
+    required: false
+
+flags:
+  - name: framework
+    description: Framework or platform
+    required: false
+
+examples:
+  - "cat api.js | scmd rate-limiting"
+  - "scmd rate-limiting 'API with 100 req/min limit' --framework express"
+  - "cat middleware.py | scmd rate-limiting --framework django"

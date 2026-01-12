@@ -1,0 +1,36 @@
+name: rebase-interactive
+version: 1.0.0
+description: Explain and guide through interactive rebase operations
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Provide a comprehensive guide for interactive rebase in git.
+
+  {{if .commits}}
+  Given these commits:
+  {{.commits}}
+  {{end}}
+
+  Explain:
+  1. What interactive rebase does
+  2. Common operations (pick, reword, edit, squash, fixup, drop)
+  3. Step-by-step instructions for the current scenario
+  4. Safety tips and how to abort if needed
+  5. Common pitfalls to avoid
+
+  {{if .stdin}}
+  Context:
+  {{.stdin}}
+  {{end}}
+
+args:
+  - name: commits
+    description: Number of commits or commit range
+    required: false
+
+examples:
+  - "scmd rebase-interactive 5"
+  - "git log --oneline -10 | scmd rebase-interactive"
+  - "scmd rebase-interactive HEAD~5"

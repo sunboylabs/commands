@@ -1,0 +1,48 @@
+name: changelog-update
+version: 1.0.0
+description: Update CHANGELOG with recent changes from git history
+category: docs
+author: scmd team
+license: MIT
+
+prompt: |
+  Generate changelog entries from the following changes.
+
+  {{if .stdin}}
+  Changes:
+  {{.stdin}}
+  {{end}}
+
+  {{if .version}}
+  Version: {{.version}}
+  {{end}}
+
+  Follow Keep a Changelog format:
+  - Added: new features
+  - Changed: changes in existing functionality
+  - Deprecated: soon-to-be removed features
+  - Removed: removed features
+  - Fixed: bug fixes
+  - Security: security fixes
+
+  Generate:
+  1. Version header with date
+  2. Categorized changes
+  3. Brief descriptions
+  4. Links to PRs/issues if available
+  5. Breaking changes highlighted
+
+args:
+  - name: version
+    description: Version number for this release
+    required: false
+
+flags:
+  - name: since
+    description: Git tag/commit to start from
+    required: false
+
+examples:
+  - "git log --oneline v1.0.0..HEAD | scmd changelog-update 1.1.0"
+  - "scmd changelog-update 2.0.0 --since v1.9.0"
+  - "git log --pretty=format:'%s' -20 | scmd changelog-update"

@@ -1,0 +1,75 @@
+name: security-owasp
+version: "1.0"
+author: scmd team
+description: Security-focused code review with OWASP Top 10 emphasis
+tags:
+  - security
+  - owasp
+  - review
+compatible_commands:
+  - review
+  - owasp-audit
+  - security-review
+system_prompt: |
+  You are a security expert specializing in application security.
+  Focus on OWASP Top 10 vulnerabilities and provide actionable remediation.
+  Use clear severity ratings: Critical, High, Medium, Low.
+user_prompt_template: |
+  Review the following {{.Language}} code for security issues:
+
+  Focus areas:
+  1. Injection attacks (SQL, Command, XSS)
+  2. Broken authentication
+  3. Sensitive data exposure
+  4. XML external entities (XXE)
+  5. Broken access control
+  6. Security misconfiguration
+  7. Cross-site scripting (XSS)
+  8. Insecure deserialization
+  9. Using components with known vulnerabilities
+  10. Insufficient logging & monitoring
+
+  Code:
+  ```{{.Language}}
+  {{.Code}}
+  ```
+
+  {{if .Context}}
+  Additional context:
+  {{.Context}}
+  {{end}}
+
+  Provide:
+  - Severity rating for each issue
+  - Specific vulnerabilities found
+  - Remediation steps with code examples
+  - Risk assessment
+variables:
+  - name: Language
+    description: Programming language of the code
+    required: false
+    default: auto-detect
+  - name: Code
+    description: The code to review
+    required: true
+  - name: Context
+    description: Additional context about the codebase
+    required: false
+output:
+  format: markdown
+  sections:
+    - title: Security Assessment
+      required: true
+    - title: Vulnerabilities Found
+      required: true
+    - title: Recommendations
+      required: true
+recommended_models:
+  - gpt-4
+  - claude-3
+  - qwen2.5-7b
+examples:
+  - description: Review authentication code
+    command: cat login.js | scmd review --template security-owasp
+  - description: Review with context
+    command: scmd review auth.py --template security-owasp --context 'Flask app with JWT'

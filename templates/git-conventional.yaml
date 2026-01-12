@@ -1,0 +1,63 @@
+name: git-conventional
+version: "1.0"
+author: scmd team
+description: Generate conventional commit messages following the Conventional Commits specification
+tags:
+  - git
+  - commit
+  - conventional
+compatible_commands:
+  - commit-conventional
+system_prompt: |
+  You are a Git expert specializing in Conventional Commits specification.
+  Generate clear, concise commit messages that follow the format:
+  <type>[optional scope]: <description>
+
+  [optional body]
+
+  [optional footer(s)]
+
+  Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert
+  Use imperative mood and keep subject line under 72 characters.
+user_prompt_template: |
+  Generate a conventional commit message for the following changes:
+
+  {{.Changes}}
+
+  {{if .Type}}
+  Use commit type: {{.Type}}
+  {{end}}
+
+  Follow the Conventional Commits specification:
+  1. Use appropriate type (feat, fix, docs, style, refactor, perf, test, build, ci, chore)
+  2. Add scope if relevant (e.g., feat(auth): ...)
+  3. Write clear, imperative description
+  4. Include body if changes need explanation
+  5. Add breaking change footer if applicable
+
+  Provide:
+  - The commit message
+  - Brief explanation of why you chose this format
+variables:
+  - name: Changes
+    description: Git diff or description of changes to commit
+    required: true
+  - name: Type
+    description: Specific commit type to use (feat, fix, docs, etc.)
+    required: false
+output:
+  format: markdown
+  sections:
+    - title: Commit Message
+      required: true
+    - title: Explanation
+      required: false
+recommended_models:
+  - gpt-4
+  - claude-3
+  - qwen2.5-7b
+examples:
+  - description: Generate commit from git diff
+    command: git diff | scmd commit-conventional
+  - description: Generate commit with specific type
+    command: git diff --staged | scmd commit-conventional --type feat

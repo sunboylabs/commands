@@ -1,0 +1,58 @@
+name: validation-rules
+version: 1.0.0
+description: Generate data validation rules and schemas
+category: data
+author: scmd team
+license: MIT
+
+prompt: |
+  Generate data validation rules.
+
+  {{if .stdin}}
+  Data structure or requirements:
+  {{.stdin}}
+  {{end}}
+
+  {{if .schema_format}}
+  Schema format: {{.schema_format}}
+  {{end}}
+
+  Generate:
+  1. Validation rules for each field:
+     - Required/optional
+     - Data type
+     - Format (regex, enum)
+     - Range (min, max)
+     - Length constraints
+     - Custom validation logic
+  2. Cross-field validation
+  3. Business rules
+
+  Provide validation in formats:
+  - JSON Schema
+  - OpenAPI schema
+  - Joi (Node.js)
+  - Pydantic (Python)
+  - Zod (TypeScript)
+  - Database constraints
+
+  Include:
+  1. Validation schema
+  2. Error messages
+  3. Code examples
+  4. Test cases
+
+args:
+  - name: schema_format
+    description: Validation schema format
+    required: false
+
+flags:
+  - name: schema_format
+    description: Output format (json-schema, joi, pydantic, etc.)
+    required: false
+
+examples:
+  - "cat user-data.json | scmd validation-rules --schema_format json-schema"
+  - "scmd validation-rules 'user registration form' --schema_format joi"
+  - "scmd validation-rules --schema_format pydantic < api-spec.yaml"

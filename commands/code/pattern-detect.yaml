@@ -1,0 +1,50 @@
+name: pattern-detect
+version: 1.0.0
+description: Detect design patterns used and suggest pattern applications
+category: code
+author: scmd team
+license: MIT
+
+prompt: |
+  Detect design patterns in the code and suggest pattern applications.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  Analyze:
+  1. Design patterns currently used:
+     - Creational (Factory, Singleton, Builder, etc.)
+     - Structural (Adapter, Decorator, Facade, etc.)
+     - Behavioral (Strategy, Observer, Command, etc.)
+
+  2. Pattern opportunities:
+     - Where patterns could improve the code
+     - Which pattern to use
+     - Implementation example
+     - Benefits of applying the pattern
+
+  3. Anti-patterns detected:
+     - What anti-pattern
+     - Why it's problematic
+     - How to fix it
+
+args:
+  - name: file
+    description: File to analyze for patterns
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat design.js | scmd pattern-detect"
+  - "scmd pattern-detect service.py --language python"
+  - "cat handler.go | scmd pattern-detect"

@@ -1,0 +1,47 @@
+name: pipeline-build
+version: 1.0.0
+description: Build complex command pipelines from requirements
+category: shell
+author: scmd team
+license: MIT
+
+prompt: |
+  Build a shell command pipeline for the following task.
+
+  {{if .stdin}}
+  Requirements:
+  {{.stdin}}
+  {{end}}
+
+  {{if .task}}
+  Task: {{.task}}
+  {{end}}
+
+  Create pipeline using:
+  1. Appropriate commands (grep, awk, sed, cut, sort, uniq, etc.)
+  2. Efficient piping
+  3. Proper quoting
+  4. Error handling
+
+  Provide:
+  1. Complete command pipeline
+  2. Step-by-step explanation
+  3. Alternative approaches
+  4. Performance considerations
+  5. How to make it safer/more robust
+  6. Example input and output
+
+  Optimize for:
+  - Readability
+  - Performance
+  - Correctness
+
+args:
+  - name: task
+    description: What the pipeline should do
+    required: false
+
+examples:
+  - "scmd pipeline-build 'find all .log files modified in last 7 days and archive them'"
+  - "scmd pipeline-build 'extract email addresses from files and count unique ones'"
+  - "echo 'parse JSON and get all user names' | scmd pipeline-build"

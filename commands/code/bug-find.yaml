@@ -1,0 +1,50 @@
+name: bug-find
+version: 1.0.0
+description: Find potential bugs, edge cases, and logical errors in code
+category: code
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze the following code for potential bugs and edge cases.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  Look for:
+  1. Null/undefined dereferences
+  2. Off-by-one errors
+  3. Race conditions
+  4. Resource leaks
+  5. Unhandled error cases
+  6. Type mismatches
+  7. Logic errors
+  8. Edge cases not handled
+
+  For each issue found:
+  - Severity (critical, high, medium, low)
+  - Exact location
+  - Why it's a problem
+  - How to fix it
+  - Test case to catch it
+
+args:
+  - name: file
+    description: File to check for bugs
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat suspicious.js | scmd bug-find"
+  - "scmd bug-find risky.py --language python"
+  - "cat unsafe.c | scmd bug-find"

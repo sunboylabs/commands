@@ -1,0 +1,45 @@
+name: workflow-suggest
+version: 1.0.0
+description: Suggest appropriate git workflow based on team size and project needs
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Suggest an appropriate git workflow for the project.
+
+  {{if .stdin}}
+  Project details:
+  {{.stdin}}
+  {{end}}
+
+  {{if .team_size}}
+  Team size: {{.team_size}}
+  {{end}}
+
+  {{if .project_type}}
+  Project type: {{.project_type}}
+  {{end}}
+
+  Analyze and recommend:
+  1. Suitable workflow (Git Flow, GitHub Flow, GitLab Flow, Trunk-based)
+  2. Branching strategy
+  3. Release process
+  4. PR/MR conventions
+  5. CI/CD integration points
+  6. Commit message standards
+
+  Provide setup instructions and team guidelines document.
+
+args:
+  - name: team_size
+    description: Number of developers
+    required: false
+  - name: project_type
+    description: Type of project (web app, library, mobile, etc.)
+    required: false
+
+examples:
+  - "scmd workflow-suggest 5 'web application'"
+  - "scmd workflow-suggest --team_size 2 --project_type library"
+  - "cat PROJECT.md | scmd workflow-suggest"

@@ -1,0 +1,52 @@
+name: code-smell
+version: 1.0.0
+description: Detect code smells and suggest remediation
+category: code
+author: scmd team
+license: MIT
+
+prompt: |
+  Detect code smells and suggest fixes.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  Check for common code smells:
+  1. Long methods/functions
+  2. Large classes
+  3. Long parameter lists
+  4. Duplicate code
+  5. Dead code
+  6. Speculative generality
+  7. Feature envy
+  8. Data clumps
+  9. Primitive obsession
+  10. Switch statements that should be polymorphic
+
+  For each smell:
+  - Type of smell
+  - Where it occurs
+  - Why it's problematic
+  - Refactoring technique to fix
+  - Refactored code example
+
+args:
+  - name: file
+    description: File to check for code smells
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat smelly.js | scmd code-smell"
+  - "scmd code-smell legacy.py --language python"
+  - "cat old.go | scmd code-smell"

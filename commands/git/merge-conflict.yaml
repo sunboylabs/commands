@@ -1,0 +1,33 @@
+name: merge-conflict
+version: 1.0.0
+description: Help resolve merge conflicts by analyzing conflicted files
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze the following merge conflict and provide resolution guidance.
+
+  {{if .stdin}}
+  Conflict:
+  {{.stdin}}
+  {{end}}
+
+  Provide:
+  1. Explanation of what caused the conflict
+  2. Analysis of both versions (HEAD vs incoming)
+  3. Recommended resolution strategy
+  4. Step-by-step resolution instructions
+  5. Testing recommendations after resolution
+
+  Format the recommended resolution clearly with code blocks.
+
+args:
+  - name: file
+    description: Conflicted file path
+    required: false
+
+examples:
+  - "cat conflicted-file.js | scmd merge-conflict"
+  - "scmd merge-conflict src/app.py"
+  - "git diff --name-only --diff-filter=U | xargs cat | scmd merge-conflict"

@@ -1,0 +1,58 @@
+name: auth-review
+version: 1.0.0
+description: Review authentication implementation for security issues
+category: security
+author: scmd team
+license: MIT
+
+prompt: |
+  Review authentication implementation.
+
+  {{if .stdin}}
+  Authentication code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .auth_type}}
+  Authentication type: {{.auth_type}}
+  {{end}}
+
+  Check for:
+  1. Password storage (hashing, salting)
+  2. Session management
+  3. Token handling (JWT, OAuth)
+  4. Multi-factor authentication
+  5. Password reset flow
+  6. Account lockout policies
+  7. Credential transmission (HTTPS)
+  8. Remember me functionality
+
+  Analyze:
+  1. Authentication mechanisms used
+  2. Security vulnerabilities
+  3. Best practices violations
+  4. Cryptographic issues
+  5. Session fixation risks
+  6. Brute force protection
+
+  Provide:
+  - Security issues found
+  - Severity ratings
+  - Fix recommendations
+  - Secure implementation examples
+  - Testing strategies
+
+args:
+  - name: auth_type
+    description: Authentication type (password, JWT, OAuth, etc.)
+    required: false
+
+flags:
+  - name: auth_type
+    description: Authentication method
+    required: false
+
+examples:
+  - "cat auth.js | scmd auth-review"
+  - "scmd auth-review login.py --auth_type jwt"
+  - "cat oauth.go | scmd auth-review --auth_type oauth"

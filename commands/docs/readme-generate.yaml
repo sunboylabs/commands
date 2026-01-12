@@ -1,0 +1,27 @@
+name: readme-generate
+version: 1.0.0
+description: Generate comprehensive README.md for projects
+category: docs
+author: scmd team
+license: MIT
+
+template:
+  name: documentation
+  variables:
+    Content: "{{.stdin}}"
+    Type: "README"
+
+args:
+  - name: project_info
+    description: Project information or code to analyze
+    required: false
+
+flags:
+  - name: style
+    description: README style (minimal, standard, comprehensive)
+    required: false
+
+examples:
+  - "cat package.json | scmd readme-generate"
+  - "ls -la | scmd readme-generate --style comprehensive"
+  - "scmd readme-generate < project-info.txt"

@@ -1,0 +1,45 @@
+name: contributing-guide
+version: 1.0.0
+description: Create CONTRIBUTING.md with guidelines for contributors
+category: docs
+author: scmd team
+license: MIT
+
+prompt: |
+  Create a CONTRIBUTING.md file for the project.
+
+  {{if .stdin}}
+  Project details:
+  {{.stdin}}
+  {{end}}
+
+  {{if .project_type}}
+  Project type: {{.project_type}}
+  {{end}}
+
+  Include:
+  1. Welcome message
+  2. Code of Conduct reference
+  3. How to contribute:
+     - Reporting bugs
+     - Suggesting features
+     - Submitting pull requests
+  4. Development setup
+  5. Coding standards
+  6. Commit message conventions
+  7. Testing requirements
+  8. Documentation requirements
+  9. Review process
+  10. Recognition for contributors
+
+  Make it welcoming and clear for first-time contributors.
+
+args:
+  - name: project_type
+    description: Type of project
+    required: false
+
+examples:
+  - "cat README.md | scmd contributing-guide"
+  - "scmd contributing-guide 'open source library'"
+  - "scmd contributing-guide --project_type 'web application'"

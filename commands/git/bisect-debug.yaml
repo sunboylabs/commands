@@ -1,0 +1,39 @@
+name: bisect-debug
+version: 1.0.0
+description: Guide through git bisect to find the commit that introduced a bug
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Guide through using git bisect to find a bug.
+
+  {{if .stdin}}
+  Bug description:
+  {{.stdin}}
+  {{end}}
+
+  {{if .bug}}
+  Bug: {{.bug}}
+  {{end}}
+
+  Provide:
+  1. Explanation of how git bisect works (binary search)
+  2. Step-by-step bisect instructions
+  3. How to mark commits as good/bad
+  4. Automated bisect with test scripts
+  5. How to handle skip (untestable commits)
+  6. How to reset when done
+  7. Tips for efficient bisecting
+
+  Include example commands and workflow.
+
+args:
+  - name: bug
+    description: Description of the bug to find
+    required: false
+
+examples:
+  - "scmd bisect-debug 'login button not working'"
+  - "scmd bisect-debug < bug-report.txt"
+  - "scmd bisect-debug 'performance regression in API'"

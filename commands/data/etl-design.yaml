@@ -1,0 +1,62 @@
+name: etl-design
+version: 1.0.0
+description: Design ETL (Extract, Transform, Load) pipeline
+category: data
+author: scmd team
+license: MIT
+
+prompt: |
+  Design an ETL pipeline for the following requirements.
+
+  {{if .stdin}}
+  Requirements:
+  {{.stdin}}
+  {{end}}
+
+  {{if .source}}
+  Data source: {{.source}}
+  {{end}}
+
+  {{if .destination}}
+  Destination: {{.destination}}
+  {{end}}
+
+  Design:
+  1. Extract phase:
+     - Data sources and connection methods
+     - Incremental vs full extraction
+     - Change data capture
+  2. Transform phase:
+     - Data cleaning
+     - Transformations needed
+     - Business logic
+     - Data validation
+  3. Load phase:
+     - Loading strategy (batch, streaming)
+     - Error handling
+     - Deduplication
+     - Upsert logic
+
+  Provide:
+  1. ETL architecture diagram
+  2. Technology recommendations
+  3. Code/configuration examples
+  4. Error handling strategy
+  5. Monitoring and logging
+  6. Testing approach
+  7. Performance optimization
+
+args:
+  - name: source
+    description: Data source
+    required: false
+
+flags:
+  - name: destination
+    description: Destination system
+    required: false
+
+examples:
+  - "scmd etl-design 'CSV files' 'PostgreSQL'"
+  - "cat requirements.txt | scmd etl-design"
+  - "scmd etl-design --source 'REST API' --destination 'data warehouse'"

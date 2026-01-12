@@ -1,0 +1,52 @@
+name: tutorial-create
+version: 1.0.0
+description: Create step-by-step tutorial documentation
+category: docs
+author: scmd team
+license: MIT
+
+prompt: |
+  Create a step-by-step tutorial for the following topic.
+
+  {{if .stdin}}
+  Context/Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .topic}}
+  Tutorial topic: {{.topic}}
+  {{end}}
+
+  {{if .level}}
+  Target level: {{.level}}
+  {{end}}
+
+  Create tutorial with:
+  1. Clear learning objectives
+  2. Prerequisites
+  3. Step-by-step instructions:
+     - Numbered steps
+     - Code examples
+     - Expected output
+     - Screenshots/diagrams (describe)
+  4. Explanations of what and why
+  5. Common pitfalls and troubleshooting
+  6. Next steps and further learning
+  7. Complete working example
+
+  Make it beginner-friendly with clear explanations.
+
+args:
+  - name: topic
+    description: Tutorial topic
+    required: false
+
+flags:
+  - name: level
+    description: Target audience level (beginner, intermediate, advanced)
+    required: false
+
+examples:
+  - "scmd tutorial-create 'Getting started with React hooks'"
+  - "cat api-example.js | scmd tutorial-create --level beginner"
+  - "scmd tutorial-create 'Deploy app to Kubernetes' --level intermediate"

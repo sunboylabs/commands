@@ -1,0 +1,57 @@
+name: schema-design
+version: 1.0.0
+description: Design database schema from requirements
+category: data
+author: scmd team
+license: MIT
+
+prompt: |
+  Design a database schema for the following requirements.
+
+  {{if .stdin}}
+  Requirements:
+  {{.stdin}}
+  {{end}}
+
+  {{if .database_type}}
+  Database type: {{.database_type}}
+  {{end}}
+
+  Design:
+  1. Entity identification
+  2. Relationships (one-to-one, one-to-many, many-to-many)
+  3. Normalization (3NF typically)
+  4. Primary and foreign keys
+  5. Indexes for performance
+  6. Constraints and validation
+  7. Data types selection
+
+  Provide:
+  1. Entity-Relationship diagram
+  2. CREATE TABLE statements
+  3. Index definitions
+  4. Constraint definitions
+  5. Sample queries
+  6. Migration scripts
+  7. Documentation
+
+  Consider:
+  - Performance vs normalization trade-offs
+  - Scalability
+  - Data integrity
+  - Query patterns
+
+args:
+  - name: database_type
+    description: Database type (PostgreSQL, MySQL, MongoDB, etc.)
+    required: false
+
+flags:
+  - name: database_type
+    description: Database type
+    required: false
+
+examples:
+  - "scmd schema-design 'e-commerce system' --database_type postgresql"
+  - "cat requirements.md | scmd schema-design"
+  - "scmd schema-design 'blog with users, posts, comments'"

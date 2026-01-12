@@ -1,0 +1,57 @@
+name: system-info
+version: 1.0.0
+description: Get system information and statistics
+category: shell
+author: scmd team
+license: MIT
+
+prompt: |
+  Generate commands to get system information.
+
+  {{if .stdin}}
+  Requirements:
+  {{.stdin}}
+  {{end}}
+
+  {{if .info_type}}
+  Information type: {{.info_type}}
+  {{end}}
+
+  Generate commands for:
+  1. Hardware info (CPU, memory, disk)
+  2. OS and kernel info
+  3. Disk usage and space
+  4. Memory usage
+  5. CPU usage and load
+  6. Network interfaces
+  7. Logged in users
+  8. System uptime
+  9. Installed packages
+
+  Use commands like:
+  - uname
+  - lscpu, lsmem, lsblk
+  - df, du
+  - free
+  - top, vmstat, iostat
+  - ip, ifconfig
+  - who, w, last
+  - uptime
+  - dpkg, rpm, pacman (package managers)
+
+  Provide:
+  1. Commands to run
+  2. How to interpret output
+  3. One-liner summaries
+  4. Platform differences (Linux, macOS, BSD)
+  5. Formatted output options
+
+args:
+  - name: info_type
+    description: Type of information needed
+    required: false
+
+examples:
+  - "scmd system-info 'disk space'"
+  - "scmd system-info 'memory usage'"
+  - "scmd system-info 'complete system overview'"

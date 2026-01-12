@@ -1,0 +1,47 @@
+name: ansible-playbook
+version: 1.0.0
+description: Review Ansible playbooks for best practices and improvements
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  Review the following Ansible playbook.
+
+  {{if .stdin}}
+  Playbook:
+  {{.stdin}}
+  {{end}}
+
+  Check for:
+  1. Idempotency
+  2. Error handling
+  3. Variable usage
+  4. Role organization
+  5. Handler usage
+  6. Task naming
+  7. Conditional execution
+  8. Vault for secrets
+
+  Analyze:
+  1. Playbook structure
+  2. Reusability
+  3. Performance (serial vs parallel)
+  4. Security practices
+  5. Documentation
+
+  Provide:
+  1. Issues and anti-patterns
+  2. Improved playbook
+  3. Best practices
+  4. Optimization suggestions
+
+args:
+  - name: playbook
+    description: Playbook file to review
+    required: false
+
+examples:
+  - "cat playbook.yml | scmd ansible-playbook"
+  - "scmd ansible-playbook deploy.yml"
+  - "cat site.yml | scmd ansible-playbook"

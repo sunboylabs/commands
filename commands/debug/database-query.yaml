@@ -1,0 +1,55 @@
+name: database-query
+version: 1.0.0
+description: Optimize slow database queries
+category: debug
+author: scmd team
+license: MIT
+
+prompt: |
+  Optimize the following database query.
+
+  {{if .stdin}}
+  Query:
+  {{.stdin}}
+  {{end}}
+
+  {{if .database}}
+  Database: {{.database}}
+  {{end}}
+
+  {{if .explain_plan}}
+  EXPLAIN output:
+  {{.explain_plan}}
+  {{end}}
+
+  Analyze:
+  1. Query execution plan
+  2. Full table scans
+  3. Missing indexes
+  4. Inefficient joins
+  5. Subquery optimization
+  6. N+1 query problems
+
+  Provide:
+  1. Performance issues found
+  2. Optimized query
+  3. Index recommendations
+  4. Schema improvements
+  5. Alternative approaches
+  6. Expected performance improvement
+  7. Testing methodology
+
+args:
+  - name: explain_plan
+    description: EXPLAIN plan output
+    required: false
+
+flags:
+  - name: database
+    description: Database type (PostgreSQL, MySQL, MongoDB, etc.)
+    required: false
+
+examples:
+  - "cat slow-query.sql | scmd database-query --database postgresql"
+  - "scmd database-query query.sql"
+  - "echo 'SELECT * FROM users WHERE email LIKE \"%@%\"' | scmd database-query"

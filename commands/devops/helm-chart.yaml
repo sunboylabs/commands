@@ -1,0 +1,43 @@
+name: helm-chart
+version: 1.0.0
+description: Review Helm charts for best practices and improvements
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  Review this Helm chart.
+
+  {{if .stdin}}
+  Chart content:
+  {{.stdin}}
+  {{end}}
+
+  Analyze:
+  1. Chart structure and organization
+  2. Values.yaml design
+  3. Template best practices
+  4. Helper functions (_helpers.tpl)
+  5. Dependencies
+  6. Hooks usage
+  7. Notes.txt quality
+
+  Check for:
+  1. Required vs optional values
+  2. Sensible defaults
+  3. Proper templating
+  4. Documentation
+  5. Version pinning
+  6. Testing
+
+  Provide improvement recommendations.
+
+args:
+  - name: chart_file
+    description: Chart file to review
+    required: false
+
+examples:
+  - "cat values.yaml | scmd helm-chart"
+  - "scmd helm-chart templates/deployment.yaml"
+  - "cat Chart.yaml | scmd helm-chart"

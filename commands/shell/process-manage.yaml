@@ -1,0 +1,52 @@
+name: process-manage
+version: 1.0.0
+description: Generate commands to manage processes
+category: shell
+author: scmd team
+license: MIT
+
+prompt: |
+  Generate process management commands.
+
+  {{if .stdin}}
+  Requirements or process info:
+  {{.stdin}}
+  {{end}}
+
+  {{if .task}}
+  Task: {{.task}}
+  {{end}}
+
+  Generate commands for:
+  1. Find processes by name/criteria
+  2. Kill processes safely
+  3. Monitor resource usage
+  4. Process priority adjustment
+  5. Background job management
+  6. Zombie process handling
+
+  Provide commands using:
+  - ps
+  - pgrep/pkill
+  - top/htop
+  - kill/killall
+  - nice/renice
+  - jobs/fg/bg
+  - lsof
+
+  Include:
+  1. Command to execute
+  2. Explanation
+  3. Safety warnings
+  4. Verification steps
+  5. Alternative approaches
+
+args:
+  - name: task
+    description: Process management task
+    required: false
+
+examples:
+  - "scmd process-manage 'kill all processes named node'"
+  - "scmd process-manage 'find processes using port 8080'"
+  - "ps aux | grep nginx | scmd process-manage"

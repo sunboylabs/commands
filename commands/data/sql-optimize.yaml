@@ -1,0 +1,50 @@
+name: sql-optimize
+version: 1.0.0
+description: Optimize SQL queries for better performance
+category: data
+author: scmd team
+license: MIT
+
+prompt: |
+  Optimize the following SQL query.
+
+  {{if .stdin}}
+  SQL query:
+  {{.stdin}}
+  {{end}}
+
+  {{if .database}}
+  Database: {{.database}}
+  {{end}}
+
+  Analyze:
+  1. Query structure and logic
+  2. Join efficiency
+  3. Indexing opportunities
+  4. Subquery optimization
+  5. Function usage in WHERE clauses
+  6. SELECT * usage
+
+  Provide:
+  1. Performance issues identified
+  2. Optimized query
+  3. Index recommendations
+  4. Explanation of improvements
+  5. Expected performance gain
+  6. Alternative query approaches
+  7. Testing methodology
+
+args:
+  - name: database
+    description: Database type
+    required: false
+
+flags:
+  - name: database
+    description: Database type (PostgreSQL, MySQL, SQL Server, etc.)
+    required: false
+
+examples:
+  - "cat slow-query.sql | scmd sql-optimize"
+  - "scmd sql-optimize --database postgresql < query.sql"
+  - "echo 'SELECT * FROM users JOIN orders ON...' | scmd sql-optimize"

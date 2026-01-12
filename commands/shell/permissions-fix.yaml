@@ -1,0 +1,57 @@
+name: permissions-fix
+version: 1.0.0
+description: Fix file and directory permissions
+category: shell
+author: scmd team
+license: MIT
+
+prompt: |
+  Generate commands to fix file permissions.
+
+  {{if .stdin}}
+  Requirements or permission info:
+  {{.stdin}}
+  {{end}}
+
+  {{if .issue}}
+  Issue: {{.issue}}
+  {{end}}
+
+  {{if .target}}
+  Target: {{.target}}
+  {{end}}
+
+  Generate commands for:
+  1. Set correct permissions for files vs directories
+  2. Fix ownership issues
+  3. Apply recursive permissions safely
+  4. Restore default permissions
+  5. Security hardening
+
+  Common scenarios:
+  - Web server files (644 files, 755 dirs)
+  - SSH keys (600 private, 644 public)
+  - Scripts (755 executable)
+  - Configuration files (600 sensitive)
+
+  Provide:
+  1. Commands to fix permissions
+  2. Explanation of permissions (rwx, octal)
+  3. Before/after verification
+  4. Security implications
+  5. Best practices
+
+args:
+  - name: issue
+    description: Permission issue to fix
+    required: false
+
+flags:
+  - name: target
+    description: Target path
+    required: false
+
+examples:
+  - "scmd permissions-fix 'make script executable'"
+  - "scmd permissions-fix 'secure SSH keys' --target ~/.ssh"
+  - "ls -la | scmd permissions-fix"

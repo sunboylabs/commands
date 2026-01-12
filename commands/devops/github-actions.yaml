@@ -1,0 +1,44 @@
+name: github-actions
+version: 1.0.0
+description: Create or review GitHub Actions workflows
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  {{if .stdin}}
+  Review this GitHub Actions workflow:
+  {{.stdin}}
+
+  Check for:
+  1. Security best practices
+  2. Caching optimization
+  3. Matrix strategies
+  4. Secrets handling
+  5. Conditional execution
+  6. Reusable workflows
+  7. Action versions pinning
+
+  Provide improved workflow with explanations.
+  {{else if .create}}
+  Create a GitHub Actions workflow for: {{.create}}
+
+  Include:
+  1. Trigger conditions
+  2. Job dependencies
+  3. Caching
+  4. Environment setup
+  5. Testing
+  6. Deployment (if applicable)
+  7. Notifications
+  {{end}}
+
+args:
+  - name: create
+    description: What workflow to create
+    required: false
+
+examples:
+  - "cat .github/workflows/test.yml | scmd github-actions"
+  - "scmd github-actions 'CI pipeline for Node.js app'"
+  - "scmd github-actions 'deploy to AWS on tag'"

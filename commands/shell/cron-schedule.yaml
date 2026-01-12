@@ -1,0 +1,54 @@
+name: cron-schedule
+version: 1.0.0
+description: Create cron schedules with explanation
+category: shell
+author: scmd team
+license: MIT
+
+prompt: |
+  Create a cron schedule expression.
+
+  {{if .stdin}}
+  Requirements:
+  {{.stdin}}
+  {{end}}
+
+  {{if .schedule}}
+  Schedule: {{.schedule}}
+  {{end}}
+
+  {{if .command}}
+  Command to run: {{.command}}
+  {{end}}
+
+  Provide:
+  1. Cron expression
+  2. Plain English explanation
+  3. Next few run times
+  4. Complete crontab entry
+  5. Best practices:
+     - Logging output
+     - Error handling
+     - Locking to prevent overlaps
+     - Notifications
+  6. Testing methodology
+
+  Handle various formats:
+  - Standard cron (5 fields)
+  - Extended cron (@daily, @weekly, etc.)
+  - Non-standard intervals
+
+args:
+  - name: schedule
+    description: When to run (e.g., 'every day at 2am')
+    required: false
+
+flags:
+  - name: command
+    description: Command to schedule
+    required: false
+
+examples:
+  - "scmd cron-schedule 'every Monday at 3am'"
+  - "scmd cron-schedule 'every 15 minutes' --command '/path/to/backup.sh'"
+  - "echo 'first day of each month at noon' | scmd cron-schedule"

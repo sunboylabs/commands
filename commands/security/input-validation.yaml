@@ -1,0 +1,58 @@
+name: input-validation
+version: 1.0.0
+description: Review input validation and sanitization
+category: security
+author: scmd team
+license: MIT
+
+prompt: |
+  Review input validation implementation.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  Check for:
+  1. Missing validation
+  2. Client-side only validation
+  3. Type validation
+  4. Length/range validation
+  5. Format validation (regex)
+  6. Whitelist vs blacklist
+  7. Sanitization before storage/output
+  8. File upload validation
+
+  Analyze:
+  1. Input sources (forms, APIs, files)
+  2. Validation coverage
+  3. Validation strength
+  4. Error handling
+  5. Bypass potential
+
+  Provide:
+  - Validation gaps
+  - Injection risks
+  - Recommended validation rules
+  - Sanitization strategies
+  - Library recommendations
+  - Code examples
+
+args:
+  - name: file
+    description: File to review
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat form-handler.js | scmd input-validation"
+  - "scmd input-validation api.py --language python"
+  - "cat controller.php | scmd input-validation --language php"

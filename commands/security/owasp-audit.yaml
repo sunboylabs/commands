@@ -1,0 +1,27 @@
+name: owasp-audit
+version: 1.0.0
+description: Comprehensive OWASP Top 10 security audit
+category: security
+author: scmd team
+license: MIT
+
+template:
+  name: security-owasp
+  variables:
+    Code: "{{.stdin}}"
+    Language: "{{.language}}"
+
+args:
+  - name: file
+    description: File or codebase to audit
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat application.js | scmd owasp-audit"
+  - "scmd owasp-audit api.py --language python"
+  - "cat *.go | scmd owasp-audit --language go"

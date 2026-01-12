@@ -1,0 +1,42 @@
+name: dependency-analyze
+version: 1.0.0
+description: Analyze dependencies for issues, updates, and alternatives
+category: code
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze project dependencies and provide recommendations.
+
+  {{if .stdin}}
+  Dependencies:
+  {{.stdin}}
+  {{end}}
+
+  Analyze:
+  1. Outdated dependencies
+  2. Security vulnerabilities
+  3. Duplicate/redundant dependencies
+  4. Unused dependencies
+  5. Bundle size impact
+  6. License compatibility
+  7. Better alternatives
+
+  For each issue:
+  - Dependency name and version
+  - Problem description
+  - Recommended action
+  - Impact of updating/removing
+  - Migration steps if needed
+
+  Provide prioritized action plan.
+
+args:
+  - name: file
+    description: Dependency file (package.json, requirements.txt, go.mod, etc.)
+    required: false
+
+examples:
+  - "cat package.json | scmd dependency-analyze"
+  - "scmd dependency-analyze requirements.txt"
+  - "cat go.mod | scmd dependency-analyze"

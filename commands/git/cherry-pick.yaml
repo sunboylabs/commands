@@ -1,0 +1,38 @@
+name: cherry-pick
+version: 1.0.0
+description: Guide through cherry-picking commits with conflict resolution
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Provide guidance on cherry-picking commits.
+
+  {{if .commits}}
+  Commits to cherry-pick: {{.commits}}
+  {{end}}
+
+  {{if .stdin}}
+  Commit details:
+  {{.stdin}}
+  {{end}}
+
+  Explain:
+  1. What cherry-pick does and when to use it
+  2. Step-by-step cherry-pick instructions
+  3. How to handle conflicts during cherry-pick
+  4. Differences from merge and rebase
+  5. How to cherry-pick multiple commits
+  6. How to abort and cleanup if needed
+
+  Provide exact commands to execute.
+
+args:
+  - name: commits
+    description: Commit hash(es) to cherry-pick
+    required: false
+
+examples:
+  - "scmd cherry-pick abc123"
+  - "git show abc123 | scmd cherry-pick"
+  - "scmd cherry-pick 'abc123 def456 ghi789'"

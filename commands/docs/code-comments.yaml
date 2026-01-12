@@ -1,0 +1,60 @@
+name: code-comments
+version: 1.0.0
+description: Add helpful code comments and documentation strings
+category: docs
+author: scmd team
+license: MIT
+
+prompt: |
+  Add helpful comments and documentation to the following code.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  {{if .style}}
+  Documentation style: {{.style}}
+  {{end}}
+
+  Add:
+  1. File/module-level documentation
+  2. Function/method documentation:
+     - Purpose and behavior
+     - Parameters with types
+     - Return value
+     - Exceptions/errors
+     - Examples if complex
+  3. Inline comments for complex logic
+  4. TODOs, FIXMEs, NOTEs where appropriate
+
+  Follow language conventions:
+  - JSDoc for JavaScript
+  - Docstrings for Python
+  - GoDoc for Go
+  - JavaDoc for Java
+  - XML comments for C#
+
+  Balance: be helpful without over-commenting obvious code.
+
+args:
+  - name: file
+    description: File to add comments to
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+  - name: style
+    description: Documentation style
+    required: false
+
+examples:
+  - "cat uncommented.js | scmd code-comments --language javascript"
+  - "scmd code-comments function.py --style google"
+  - "cat package.go | scmd code-comments"

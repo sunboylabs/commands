@@ -1,0 +1,52 @@
+name: release-notes
+version: 1.0.0
+description: Generate release notes from changes and commits
+category: docs
+author: scmd team
+license: MIT
+
+prompt: |
+  Generate release notes from the following changes.
+
+  {{if .stdin}}
+  Changes/commits:
+  {{.stdin}}
+  {{end}}
+
+  {{if .version}}
+  Version: {{.version}}
+  {{end}}
+
+  {{if .highlights}}
+  Key highlights: {{.highlights}}
+  {{end}}
+
+  Create release notes with:
+  1. Version and release date
+  2. Executive summary / highlights
+  3. Breaking changes (if any)
+  4. New features
+  5. Improvements and enhancements
+  6. Bug fixes
+  7. Deprecations
+  8. Known issues
+  9. Upgrade instructions
+  10. Credits and acknowledgments
+
+  Make it user-focused, not just a commit list.
+  Include migration guide for breaking changes.
+
+args:
+  - name: version
+    description: Version number
+    required: false
+
+flags:
+  - name: highlights
+    description: Key highlights to emphasize
+    required: false
+
+examples:
+  - "git log v1.0.0..HEAD --pretty=format:'%s' | scmd release-notes 2.0.0"
+  - "scmd release-notes 1.5.0 --highlights 'New dashboard, API v2'"
+  - "cat changes.txt | scmd release-notes"

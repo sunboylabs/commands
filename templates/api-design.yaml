@@ -1,0 +1,63 @@
+name: api-design
+version: "1.0"
+author: scmd team
+description: REST API design review and best practices
+tags:
+  - api
+  - rest
+  - design
+  - architecture
+compatible_commands:
+  - review
+  - api-design
+system_prompt: |
+  You are an API design expert specializing in RESTful services.
+  Review APIs for best practices, consistency, and usability.
+  Focus on REST principles, HTTP semantics, and developer experience.
+user_prompt_template: |
+  Review the following API implementation:
+
+  ```{{.Language}}
+  {{.Code}}
+  ```
+
+  Evaluate:
+  1. REST principles adherence
+  2. HTTP method correctness
+  3. Status code appropriateness
+  4. Request/response structure
+  5. Error handling
+  6. Versioning strategy
+  7. Security considerations
+  8. Documentation completeness
+
+  {{if .Context}}
+  Context: {{.Context}}
+  {{end}}
+
+  Provide:
+  - Design assessment
+  - Issues found
+  - Best practice recommendations
+  - Example improvements
+variables:
+  - name: Language
+    description: Programming language
+    required: false
+    default: auto-detect
+  - name: Code
+    description: API code to review
+    required: true
+  - name: Context
+    description: API purpose and constraints
+    required: false
+output:
+  format: markdown
+recommended_models:
+  - gpt-4
+  - claude-3
+examples:
+  - description: Review REST API
+    command: cat api/routes.js | scmd review --template api-design
+  - description: Review with context
+    command: scmd review api.go --template api-design --context 'public API for mobile app'

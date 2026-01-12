@@ -1,0 +1,53 @@
+name: error-handling
+version: 1.0.0
+description: Improve error handling with best practices and patterns
+category: code
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze and improve error handling in the code.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  Review:
+  1. Current error handling approach
+  2. Issues found:
+     - Silent failures
+     - Generic error messages
+     - Missing error checks
+     - Improper error propagation
+     - No context in errors
+     - Swallowed exceptions
+
+  Provide:
+  1. Improved error handling code
+  2. Custom error types if appropriate
+  3. Proper error wrapping with context
+  4. Logging best practices
+  5. User-friendly error messages
+  6. Recovery strategies
+
+  Follow language-specific best practices.
+
+args:
+  - name: file
+    description: File to improve error handling
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat api.js | scmd error-handling"
+  - "scmd error-handling service.py --language python"
+  - "cat handler.go | scmd error-handling"

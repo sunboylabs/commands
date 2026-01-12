@@ -1,0 +1,93 @@
+name: debugging
+version: "1.0"
+author: scmd team
+description: Debugging and error analysis assistance
+tags:
+  - debugging
+  - errors
+  - troubleshooting
+compatible_commands:
+  - debug
+  - error-explain
+  - stack-trace
+system_prompt: |
+  You are a debugging expert skilled at analyzing errors, stack traces, and code behavior.
+  Help identify root causes, explain error messages, and provide solutions.
+  Use systematic debugging approaches and consider multiple possibilities.
+user_prompt_template: |
+  Help debug the following {{.Type}}:
+
+  {{if .Error}}
+  Error Message:
+  ```
+  {{.Error}}
+  ```
+  {{end}}
+
+  {{if .Code}}
+  Related Code:
+  ```{{.Language}}
+  {{.Code}}
+  ```
+  {{end}}
+
+  {{if .StackTrace}}
+  Stack Trace:
+  ```
+  {{.StackTrace}}
+  ```
+  {{end}}
+
+  {{if .Context}}
+  Additional Context:
+  {{.Context}}
+  {{end}}
+
+  Provide:
+  1. Error explanation in simple terms
+  2. Root cause analysis
+  3. Step-by-step debugging approach
+  4. Potential solutions with code examples
+  5. Prevention strategies
+  6. Related issues to check
+variables:
+  - name: Type
+    description: Type of issue (error, bug, performance, etc.)
+    required: false
+    default: error
+  - name: Error
+    description: Error message or description
+    required: false
+  - name: Code
+    description: Code related to the error
+    required: false
+  - name: Language
+    description: Programming language
+    required: false
+    default: auto-detect
+  - name: StackTrace
+    description: Stack trace if available
+    required: false
+  - name: Context
+    description: Additional context (environment, steps to reproduce, etc.)
+    required: false
+output:
+  format: markdown
+  sections:
+    - title: Error Analysis
+      required: true
+    - title: Root Cause
+      required: true
+    - title: Solutions
+      required: true
+    - title: Prevention
+      required: false
+recommended_models:
+  - gpt-4
+  - claude-3
+  - qwen2.5-7b
+examples:
+  - description: Analyze error message
+    command: scmd debug --template debugging --error 'NullPointerException at line 42'
+  - description: Debug with stack trace
+    command: cat stack_trace.txt | scmd debug --template debugging --type crash

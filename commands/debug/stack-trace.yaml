@@ -1,0 +1,27 @@
+name: stack-trace
+version: 1.0.0
+description: Analyze stack traces to identify root cause
+category: debug
+author: scmd team
+license: MIT
+
+template:
+  name: debugging
+  variables:
+    Error: "{{.stdin}}"
+    Language: "{{.language}}"
+
+args:
+  - name: trace_file
+    description: File containing stack trace
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat stacktrace.txt | scmd stack-trace"
+  - "scmd stack-trace error.log --language java"
+  - "python app.py 2>&1 | scmd stack-trace --language python"

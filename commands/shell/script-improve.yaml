@@ -1,0 +1,58 @@
+name: script-improve
+version: 1.0.0
+description: Improve shell scripts with best practices
+category: shell
+author: scmd team
+license: MIT
+
+prompt: |
+  Improve the following shell script.
+
+  {{if .stdin}}
+  Script:
+  {{.stdin}}
+  {{end}}
+
+  {{if .shell}}
+  Shell: {{.shell}}
+  {{end}}
+
+  Analyze and improve:
+  1. Error handling (set -e, set -u, set -o pipefail)
+  2. Quoting variables
+  3. Function usage
+  4. Input validation
+  5. Logging and output
+  6. Portability
+  7. Performance
+  8. Security (avoid eval, injection)
+
+  Check for:
+  - Unquoted variables
+  - Missing error checks
+  - Useless use of cat
+  - Inefficient loops
+  - Missing shebang
+  - Poor naming
+  - No comments
+
+  Provide:
+  1. Improved script
+  2. Explanation of changes
+  3. ShellCheck-like warnings
+  4. Best practices applied
+
+args:
+  - name: script
+    description: Script file to improve
+    required: false
+
+flags:
+  - name: shell
+    description: Shell type (bash, sh, zsh)
+    required: false
+
+examples:
+  - "cat script.sh | scmd script-improve"
+  - "scmd script-improve deploy.sh --shell bash"
+  - "cat old-script.sh | scmd script-improve"

@@ -1,0 +1,48 @@
+name: naming-improve
+version: 1.0.0
+description: Improve variable, function, and class names for better readability
+category: code
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze naming in the code and suggest improvements.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  For each variable, function, and class:
+  1. Current name
+  2. Issues with current name (vague, misleading, inconsistent)
+  3. Suggested better name
+  4. Why the new name is better
+  5. Naming convention compliance
+
+  Follow language-specific conventions:
+  - camelCase, PascalCase, snake_case appropriately
+  - Clear intent and purpose
+  - Avoid abbreviations unless standard
+  - Consistent terminology
+
+  Provide refactored code with improved names.
+
+args:
+  - name: file
+    description: File with poor naming
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat badly-named.js | scmd naming-improve"
+  - "scmd naming-improve confusing.py --language python"
+  - "cat vars.go | scmd naming-improve"

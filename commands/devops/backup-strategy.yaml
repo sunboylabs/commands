@@ -1,0 +1,62 @@
+name: backup-strategy
+version: 1.0.0
+description: Design comprehensive backup and disaster recovery strategy
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  Design a backup and disaster recovery strategy.
+
+  {{if .stdin}}
+  System/application details:
+  {{.stdin}}
+  {{end}}
+
+  {{if .system_type}}
+  System type: {{.system_type}}
+  {{end}}
+
+  {{if .rto}}
+  RTO (Recovery Time Objective): {{.rto}}
+  {{end}}
+
+  {{if .rpo}}
+  RPO (Recovery Point Objective): {{.rpo}}
+  {{end}}
+
+  Design:
+  1. Backup scope and what to backup
+  2. Backup frequency and retention
+  3. Backup methods (full, incremental, differential)
+  4. Storage locations (on-site, off-site, cloud)
+  5. Encryption and security
+  6. Testing and validation
+  7. Restoration procedures
+  8. Disaster recovery plan
+
+  Provide:
+  1. Backup architecture diagram
+  2. Backup scripts/automation
+  3. Retention policy
+  4. Recovery procedures
+  5. Cost estimation
+  6. Compliance considerations
+
+args:
+  - name: system_type
+    description: Type of system (database, files, VMs, etc.)
+    required: false
+
+flags:
+  - name: rto
+    description: Recovery Time Objective
+    required: false
+  - name: rpo
+    description: Recovery Point Objective
+    required: false
+
+examples:
+  - "scmd backup-strategy database --rto '1 hour' --rpo '15 minutes'"
+  - "cat SYSTEM.md | scmd backup-strategy"
+  - "scmd backup-strategy 'PostgreSQL and file storage'"

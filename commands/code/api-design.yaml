@@ -1,0 +1,27 @@
+name: api-design
+version: 1.0.0
+description: Review API design for best practices, consistency, and usability
+category: code
+author: scmd team
+license: MIT
+
+template:
+  name: api-design
+  variables:
+    Code: "{{.stdin}}"
+    APIType: "{{.api_type}}"
+
+args:
+  - name: file
+    description: API code or spec to review
+    required: false
+
+flags:
+  - name: api_type
+    description: API type (REST, GraphQL, gRPC, library)
+    required: false
+
+examples:
+  - "cat api.yaml | scmd api-design --api_type REST"
+  - "scmd api-design routes.js"
+  - "cat schema.graphql | scmd api-design --api_type GraphQL"

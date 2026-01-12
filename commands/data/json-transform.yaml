@@ -1,0 +1,52 @@
+name: json-transform
+version: 1.0.0
+description: Transform JSON data into different structures or formats
+category: data
+author: scmd team
+license: MIT
+
+prompt: |
+  Transform the following JSON data.
+
+  {{if .stdin}}
+  JSON:
+  {{.stdin}}
+  {{end}}
+
+  {{if .transform}}
+  Transformation: {{.transform}}
+  {{end}}
+
+  {{if .output_format}}
+  Output format: {{.output_format}}
+  {{end}}
+
+  Provide:
+  1. Transformed data
+  2. jq command for the transformation
+  3. JavaScript/Python code if complex
+  4. Explanation of the transformation
+
+  Common transformations:
+  - Filter fields
+  - Rename keys
+  - Flatten nested structures
+  - Group/aggregate data
+  - Convert to CSV, YAML, etc.
+  - Extract specific values
+  - Merge multiple JSON objects
+
+args:
+  - name: transform
+    description: Transformation to apply
+    required: false
+
+flags:
+  - name: output_format
+    description: Output format (json, csv, yaml, etc.)
+    required: false
+
+examples:
+  - "cat data.json | scmd json-transform 'extract user names'"
+  - "scmd json-transform 'flatten nested objects' --output_format csv"
+  - "curl api.com/data | scmd json-transform 'group by category'"

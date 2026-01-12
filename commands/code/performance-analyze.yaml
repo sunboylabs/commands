@@ -1,0 +1,30 @@
+name: performance-analyze
+version: 1.0.0
+description: Analyze code for performance issues and optimization opportunities
+category: code
+author: scmd team
+license: MIT
+
+template:
+  name: performance-analysis
+  variables:
+    Code: "{{.stdin}}"
+    Language: "{{.language}}"
+
+args:
+  - name: file
+    description: File to analyze for performance
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+  - name: focus
+    description: Focus area (memory, cpu, io, network)
+    required: false
+
+examples:
+  - "cat slow-function.js | scmd performance-analyze"
+  - "scmd performance-analyze query.sql --focus io"
+  - "cat handler.go | scmd performance-analyze --language go"

@@ -1,0 +1,55 @@
+name: race-condition
+version: 1.0.0
+description: Detect and fix race conditions in concurrent code
+category: debug
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze code for race conditions.
+
+  {{if .stdin}}
+  Code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  {{if .race_output}}
+  Race detector output: {{.race_output}}
+  {{end}}
+
+  Analyze:
+  1. Shared mutable state
+  2. Unsynchronized access
+  3. Missing locks/mutexes
+  4. Lock ordering issues
+  5. Atomic operation needs
+
+  Provide:
+  1. Race conditions detected
+  2. Why they're problematic
+  3. Synchronized/safe version of code
+  4. Appropriate synchronization primitives:
+     - Mutexes/locks
+     - Channels
+     - Atomic operations
+     - Immutable data structures
+  5. Testing strategies to catch races
+
+args:
+  - name: race_output
+    description: Race detector output
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat concurrent.go | scmd race-condition --language go"
+  - "scmd race-condition --race_output 'data race in counter'"
+  - "cat threaded.py | scmd race-condition --language python"

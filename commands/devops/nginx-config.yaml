@@ -1,0 +1,47 @@
+name: nginx-config
+version: 1.0.0
+description: Review and optimize nginx configuration
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  Review the following nginx configuration.
+
+  {{if .stdin}}
+  Nginx config:
+  {{.stdin}}
+  {{end}}
+
+  Check for:
+  1. Security headers
+  2. SSL/TLS configuration
+  3. Caching strategy
+  4. Compression (gzip)
+  5. Rate limiting
+  6. Access control
+  7. Proxy settings
+  8. Performance tuning
+
+  Analyze:
+  1. Server blocks organization
+  2. Location directives
+  3. Upstream configuration
+  4. Error handling
+  5. Logging configuration
+
+  Provide:
+  1. Security issues
+  2. Performance improvements
+  3. Best practices recommendations
+  4. Optimized configuration
+
+args:
+  - name: config
+    description: Nginx config file
+    required: false
+
+examples:
+  - "cat nginx.conf | scmd nginx-config"
+  - "scmd nginx-config /etc/nginx/sites-available/default"
+  - "cat site.conf | scmd nginx-config"

@@ -1,0 +1,67 @@
+name: documentation
+version: "1.0"
+author: scmd team
+description: Generate or review documentation
+tags:
+  - docs
+  - documentation
+  - comments
+compatible_commands:
+  - explain
+  - generate
+  - readme-generate
+  - api-docs
+system_prompt: |
+  You are a technical writer specializing in developer documentation.
+  Create clear, comprehensive documentation that helps developers understand and use code effectively.
+  Focus on clarity, completeness, and practical examples.
+user_prompt_template: |
+  {{if eq .Action "generate"}}Generate documentation for:{{else}}Review documentation in:{{end}}
+
+  ```{{.Language}}
+  {{.Code}}
+  ```
+
+  Include:
+  1. Purpose and overview
+  2. Function/method descriptions
+  3. Parameters and return values
+  4. Usage examples
+  5. Error handling
+  6. Performance considerations
+  7. Related functionality
+
+  {{if .Style}}
+  Documentation style: {{.Style}}
+  {{end}}
+
+  Format as {{if .Format}}{{.Format}}{{else}}markdown{{end}}.
+variables:
+  - name: Language
+    description: Programming language
+    required: false
+    default: auto-detect
+  - name: Code
+    description: Code to document
+    required: true
+  - name: Action
+    description: generate or review
+    required: false
+    default: generate
+  - name: Style
+    description: Documentation style (JSDoc, Sphinx, etc.)
+    required: false
+  - name: Format
+    description: Output format
+    required: false
+    default: markdown
+output:
+  format: markdown
+recommended_models:
+  - gpt-4
+  - claude-3
+examples:
+  - description: Generate documentation
+    command: cat api.js | scmd explain --template documentation
+  - description: Generate with specific style
+    command: scmd explain module.py --template documentation --style sphinx

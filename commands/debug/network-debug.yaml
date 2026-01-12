@@ -1,0 +1,58 @@
+name: network-debug
+version: 1.0.0
+description: Debug network connectivity and API issues
+category: debug
+author: scmd team
+license: MIT
+
+prompt: |
+  Help debug a network or API issue.
+
+  {{if .stdin}}
+  Network output or error:
+  {{.stdin}}
+  {{end}}
+
+  {{if .issue}}
+  Issue description: {{.issue}}
+  {{end}}
+
+  {{if .protocol}}
+  Protocol: {{.protocol}}
+  {{end}}
+
+  Analyze:
+  1. Connectivity issues
+  2. DNS resolution
+  3. Firewall/security groups
+  4. SSL/TLS issues
+  5. Timeout problems
+  6. API errors (4xx, 5xx)
+  7. CORS issues
+
+  Provide:
+  1. Problem diagnosis
+  2. Debugging commands to run:
+     - curl/wget
+     - ping/traceroute
+     - netstat/ss
+     - nslookup/dig
+     - tcpdump/wireshark
+  3. What to check in logs
+  4. Step-by-step resolution
+  5. Prevention tips
+
+args:
+  - name: issue
+    description: Network issue description
+    required: false
+
+flags:
+  - name: protocol
+    description: Protocol (HTTP, HTTPS, TCP, UDP, etc.)
+    required: false
+
+examples:
+  - "curl -v https://api.example.com 2>&1 | scmd network-debug"
+  - "scmd network-debug 'connection timeout to database'"
+  - "scmd network-debug --issue 'CORS error' --protocol HTTPS"

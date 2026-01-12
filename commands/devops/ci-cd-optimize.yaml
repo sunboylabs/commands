@@ -1,0 +1,48 @@
+name: ci-cd-optimize
+version: 1.0.0
+description: Optimize CI/CD pipeline for speed, reliability, and cost
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  Optimize the following CI/CD pipeline.
+
+  {{if .stdin}}
+  Pipeline configuration:
+  {{.stdin}}
+  {{end}}
+
+  {{if .platform}}
+  Platform: {{.platform}}
+  {{end}}
+
+  Analyze:
+  1. Build time optimization
+  2. Caching strategies
+  3. Parallel execution
+  4. Resource usage
+  5. Test execution strategy
+  6. Deployment strategy
+
+  Provide:
+  1. Bottleneck identification
+  2. Optimization recommendations
+  3. Improved pipeline configuration
+  4. Expected time/cost savings
+  5. Best practices for the platform
+
+args:
+  - name: config
+    description: Pipeline config file
+    required: false
+
+flags:
+  - name: platform
+    description: CI/CD platform (github-actions, gitlab-ci, jenkins, etc.)
+    required: false
+
+examples:
+  - "cat .github/workflows/ci.yml | scmd ci-cd-optimize"
+  - "scmd ci-cd-optimize .gitlab-ci.yml --platform gitlab-ci"
+  - "cat Jenkinsfile | scmd ci-cd-optimize --platform jenkins"

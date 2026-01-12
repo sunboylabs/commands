@@ -1,0 +1,44 @@
+name: csv-analyze
+version: 1.0.0
+description: Analyze CSV files for statistics, patterns, and data quality
+category: data
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze the following CSV data.
+
+  {{if .stdin}}
+  CSV data:
+  {{.stdin}}
+  {{end}}
+
+  Perform:
+  1. Data quality assessment:
+     - Missing values
+     - Duplicates
+     - Data types
+     - Outliers
+  2. Statistical summary:
+     - Row/column counts
+     - Numeric column statistics (min, max, mean, median)
+     - Categorical value distributions
+  3. Data patterns and insights
+  4. Potential data issues
+
+  Provide:
+  1. Summary report
+  2. Data quality issues
+  3. Cleaning recommendations
+  4. Sample queries (SQL, pandas, etc.)
+  5. Visualization suggestions
+
+args:
+  - name: csv_file
+    description: CSV file to analyze
+    required: false
+
+examples:
+  - "cat data.csv | scmd csv-analyze"
+  - "scmd csv-analyze large-dataset.csv"
+  - "curl api.com/export.csv | scmd csv-analyze"

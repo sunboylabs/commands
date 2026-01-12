@@ -1,0 +1,55 @@
+name: monitoring-setup
+version: 1.0.0
+description: Design monitoring and alerting setup for applications
+category: devops
+author: scmd team
+license: MIT
+
+prompt: |
+  Design a monitoring and alerting setup.
+
+  {{if .stdin}}
+  Application/infrastructure details:
+  {{.stdin}}
+  {{end}}
+
+  {{if .app_type}}
+  Application type: {{.app_type}}
+  {{end}}
+
+  {{if .stack}}
+  Tech stack: {{.stack}}
+  {{end}}
+
+  Design:
+  1. Key metrics to monitor:
+     - Application metrics (latency, throughput, errors)
+     - Infrastructure metrics (CPU, memory, disk, network)
+     - Business metrics
+  2. Monitoring tools recommendation
+  3. Alert rules and thresholds
+  4. Dashboards layout
+  5. On-call runbooks
+  6. SLO/SLA definitions
+
+  Provide:
+  1. Monitoring architecture
+  2. Configuration examples (Prometheus, Grafana, etc.)
+  3. Alert definitions
+  4. Dashboard JSON/code
+  5. Integration with incident management
+
+args:
+  - name: app_type
+    description: Type of application
+    required: false
+
+flags:
+  - name: stack
+    description: Technology stack
+    required: false
+
+examples:
+  - "scmd monitoring-setup 'web application' --stack 'Node.js, PostgreSQL'"
+  - "cat ARCHITECTURE.md | scmd monitoring-setup"
+  - "scmd monitoring-setup microservices"

@@ -1,0 +1,49 @@
+name: architecture-doc
+version: 1.0.0
+description: Document software architecture and design decisions
+category: docs
+author: scmd team
+license: MIT
+
+prompt: |
+  Create comprehensive architecture documentation.
+
+  {{if .stdin}}
+  System/code:
+  {{.stdin}}
+  {{end}}
+
+  {{if .system_type}}
+  System type: {{.system_type}}
+  {{end}}
+
+  Create documentation covering:
+  1. Architecture overview
+  2. Key design decisions (ADRs)
+  3. Component breakdown
+  4. Data flow and storage
+  5. External dependencies
+  6. API contracts
+  7. Security architecture
+  8. Scalability considerations
+  9. Deployment architecture
+  10. Monitoring and observability
+
+  Include:
+  - System context diagram
+  - Container diagram
+  - Component diagram
+  - Technology stack
+  - Trade-offs and rationale
+
+  Follow C4 model or similar framework.
+
+args:
+  - name: system_type
+    description: Type of system
+    required: false
+
+examples:
+  - "cat main.go | scmd architecture-doc"
+  - "scmd architecture-doc 'e-commerce platform'"
+  - "ls -R src/ | scmd architecture-doc --system_type microservices"

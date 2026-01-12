@@ -1,0 +1,52 @@
+name: deadlock-analyze
+version: 1.0.0
+description: Analyze and resolve deadlock situations
+category: debug
+author: scmd team
+license: MIT
+
+prompt: |
+  Analyze code for potential deadlocks.
+
+  {{if .stdin}}
+  Code or deadlock info:
+  {{.stdin}}
+  {{end}}
+
+  {{if .language}}
+  Language: {{.language}}
+  {{end}}
+
+  Analyze:
+  1. Lock acquisition order
+  2. Circular dependencies
+  3. Missing lock releases
+  4. Nested lock scenarios
+  5. Thread/goroutine blocking
+
+  Provide:
+  1. Deadlock explanation
+  2. Dependency graph of locks
+  3. Circular wait conditions
+  4. How to break the deadlock
+  5. Deadlock-free version of code
+  6. Prevention strategies:
+     - Lock ordering
+     - Timeouts
+     - Lock-free algorithms
+     - Resource hierarchy
+
+args:
+  - name: deadlock_info
+    description: Deadlock information
+    required: false
+
+flags:
+  - name: language
+    description: Programming language
+    required: false
+
+examples:
+  - "cat locks.go | scmd deadlock-analyze"
+  - "scmd deadlock-analyze --language java < ThreadDump.txt"
+  - "cat concurrent.rs | scmd deadlock-analyze --language rust"

@@ -1,0 +1,39 @@
+name: submodule-manage
+version: 1.0.0
+description: Manage git submodules with best practices and troubleshooting
+category: git
+author: scmd team
+license: MIT
+
+prompt: |
+  Provide guidance on managing git submodules.
+
+  {{if .stdin}}
+  Submodule info:
+  {{.stdin}}
+  {{end}}
+
+  {{if .action}}
+  Action: {{.action}}
+  {{end}}
+
+  Cover:
+  1. Adding submodules (git submodule add)
+  2. Initializing and updating submodules
+  3. Cloning repos with submodules
+  4. Updating submodules to latest
+  5. Removing submodules properly
+  6. Common submodule issues and solutions
+  7. Alternative: git subtree comparison
+
+  Provide commands for the specific action or general best practices.
+
+args:
+  - name: action
+    description: What you want to do (add, update, remove, etc.)
+    required: false
+
+examples:
+  - "scmd submodule-manage add"
+  - "git submodule status | scmd submodule-manage"
+  - "scmd submodule-manage 'update all to latest'"
